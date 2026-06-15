@@ -12,7 +12,7 @@ tags: [cheatsheet, reference]
 
 **Written with**: Claude (Anthropic)
 
-**Version**: 3.40.0 | **Last Updated**: May 2026
+**Version**: 3.41.1 | **Last Updated**: May 2026
 
 ---
 
@@ -126,6 +126,7 @@ tags: [cheatsheet, reference]
 | Default | Asks | Asks |
 | acceptEdits | Auto | Asks |
 | Plan Mode | ❌ | ❌ |
+| auto | Classifier decides | Classifier decides |
 | dontAsk | Only if in allow rules | Only if in allow rules |
 | bypassPermissions | Auto | Auto (CI/CD only) |
 
@@ -231,7 +232,7 @@ Model: Sonnet | Ctx: 89.5k | Cost: $2.11 | Ctx(u): 56.0%
 | Concept | Key Point |
 |---------|-----------|
 | **Master Loop** | Simple `while(tool_call)` — no DAGs, no classifiers |
-| **Tools** | 8 core: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite |
+| **Tools** | 8 core: Bash, Read, Edit, Write, Grep, Glob, Agent, TodoWrite ([full 40-tool reference](./core/tools-reference.md)) |
 | **Context** | ~200K tokens, auto-compacts at 75-92% |
 | **Sub-agents** | Isolated context, max depth=1 |
 | **Philosophy** | "Less scaffolding, more model" — trust Claude's reasoning |
@@ -674,4 +675,4 @@ Speed: `rg` (~20ms) → Serena (~100ms) → ast-grep (~200ms) → grepai (~500ms
 
 **Author**: Florian BRUNIAUX | [@Méthode Aristote](https://methode-aristote.fr) | Written with Claude
 
-*Last updated: May 2026 | Version 3.40.0*
+*Last updated: May 2026 | Version 3.41.1*

@@ -29,7 +29,8 @@ This guide covers everything from the token math behind context budgets to build
 9. [Maturity Assessment](#9-maturity-assessment)
 10. [Token Audit Workflow](#10-token-audit-workflow)
 11. [Research Patterns](#11-research-patterns-what-the-literature-shows)
-12. [Token Compression Tools](#12-token-compression-tools)
+12. [Attention Mechanics & Reliability](#17-attention-mechanics--reliability)
+13. [Token Compression Tools](#18-token-compression-tools)
 
 ---
 
@@ -1062,7 +1063,7 @@ This keeps the context system current without requiring large periodic overhauls
 
 ### The ACE Pipeline
 
-For teams that run Claude Code in automated or semi-automated workflows, the ACE pipeline provides a structured execution model:
+For teams that run Claude Code in automated or semi-automated workflows, the ACE pipeline provides a structured execution model. This is a config-persistence loop operating across sessions. It is distinct from arXiv:2510.04618 (Stanford/SambaNova, Oct 2025), which uses the same acronym for an inference-time context evolution technique. For the operational improvements that build on this pipeline, see Section 10 (Signal Taxonomy) and Section 11 (Loop Closure).
 
 ```
 Assemble → Check → Execute
@@ -1627,9 +1628,270 @@ Most teams move from Level 0 to Level 2 in a single afternoon. Moving from Level
 
 ---
 
-## 10. Token Audit Workflow
+## 10. Signal Taxonomy and Causal Attribution
 
-Context engineering theory only converts to real gains once you measure your actual overhead. Most developers discover they are loading 40-60K tokens of fixed context before any user task begins — configuration files, rules, hooks output, memory files, and the Claude Code system prompt all compound. This section provides a reproducible audit workflow that takes under five minutes and produces an actionable plan.
+A flat friction score (errors × 3 + retries × 2) tells you how much friction happened but not which part of your configuration caused it. On a project running an ACE-v1 loop for ten weeks, this gap produced a misleading priority queue: Bash tool generated 3,377 retries vs 597 for Read vs 254 for Edit. Raw volume pointed at Bash as the problem, but the actual pattern was missing batching instructions, not a bad Bash rule. Without typed signals, a curator fixes the wrong layer.
+
+> A note on naming: arXiv:2510.04618 (Stanford/SambaNova, Oct 2025) uses "ACE" for an inference-time context evolution technique. The ACE described here is a config-persistence loop operating across sessions, not within them. Different concept, same acronym. The v2 improvements below apply to this guide's definition.
+
+### Signal Categories
+
+Replace the flat score with a five-category taxonomy. Each event gets a category and an attribution candidate.
+
+| Category | Definition | Example |
+|---|---|---|
+| **syntactic** | Tool error, parse failure, malformed call | `Invalid JSON in tool call` |
+| **semantic** | Output rejected by user, retry with clarification | "No, I meant the other format" |
+| **procedural** | Rule conflict, missing step, wrong execution phase | Write-before-Read violation |
+| **alignment** | Tone violation, out-of-scope change, hallucinated claim | Claude adds unrequested refactoring |
+| **performance** | Token overrun, context overflow, `/compact` forced mid-task | Session degrading at 85% context |
+
+Weighting should reflect impact, not frequency. A single alignment violation in a production-critical flow costs more than 50 syntactic retries on a local script.
+
+### Causal Attribution
+
+For each friction event, capture the active context: which rule files were loaded, which skills were invoked, and which profile was active. This lets the Curator build a rule-to-friction correlation table without running LLM-as-judge over the full session history.
+
+```yaml
+# friction-event schema
+id: evt_20260519_bash_batching_001
+timestamp: "2026-05-19T14:32:00Z"
+session_id: "2094ff6d"
+category: procedural
+tool: Bash
+retry_count: 4
+description: "Three sequential Bash calls where one batched call would have sufficed"
+active_rules:
+  - .claude/rules/lean-ctx.md
+  - .claude/rules/bash-safety.md
+active_skills: []
+profile: default
+suspected_cause: "lean-ctx.md missing explicit Bash batching instruction"
+resolved: false
+```
+
+Store events as append-only YAML files or newline-delimited JSON. They are the raw material for the Curator; keep them local and gitignore them by default unless your team chooses a shared signal store (see Section 11).
+
+### Per-Pattern Tracking
+
+Beyond individual events, track friction by pattern over time. Replace a weekly total with a dict:
+
+```yaml
+friction_patterns:
+  week: "2026-W20"
+  write_before_read: 10
+  gitignore_violation: 10
+  exit_code_1_unchecked: 38
+  bash_no_batching: 47
+  permission_denied_hook: 12
+```
+
+The pattern time series is what lets you measure whether a merged rule had any effect. Without it, you are guessing.
+
+---
+
+## 11. Loop Closure: PR-Based Curation
+
+The hidden failure mode at Level 5 is the open loop: the Curator generates suggestions but nothing gets merged. On the Aristote project over ten weeks of ACE-v1 operation, two curator reports separated by ten weeks proposed the same two rule candidates. Neither was merged. The loop was open, and the system produced reports instead of progress.
+
+Closing the loop requires making the Curator's output easy to act on. The mechanism: the Curator generates a Git PR rather than a plain report.
+
+### PR Anatomy
+
+Each Curator PR contains four things:
+
+1. **Config diff**: the exact rule or skill change proposed (a `git diff`-ready patch, not prose)
+2. **Friction evidence**: the 3-5 friction events that drove the suggestion, with event IDs linking back to the signal files
+3. **Canary results**: a before/after comparison on 10-20 probe prompts (see below)
+4. **Escalation note**: if this suggestion was already proposed in a previous report and not acted on, the PR includes a counter ("This suggestion appeared in 2 prior reports without action")
+
+A human reviews and merges or closes. The Curator never modifies rules directly. This is the "Augmented" in a mature context engineering workflow: the loop closes through human judgment, not automation.
+
+### A/B Canary Probes
+
+Before proposing a change, the Curator runs a small set of probe prompts against both the current config and the proposed config. Probes are simple, task-representative inputs that exercise the rule being changed.
+
+```bash
+# canary-ab.sh
+OLD_CONFIG="$1"
+NEW_CONFIG="$2"
+PROBES_FILE="${3:-canary-probes.yaml}"
+
+for probe in $(yq '.probes[].id' "$PROBES_FILE"); do
+  question=$(yq ".probes[] | select(.id == \"$probe\") | .prompt" "$PROBES_FILE")
+  old_out=$(run_with_config "$OLD_CONFIG" "$question")
+  new_out=$(run_with_config "$NEW_CONFIG" "$question")
+  compare_outputs "$probe" "$old_out" "$new_out"
+done
+```
+
+Ten to twenty probes per PR is sufficient. Use cosine similarity for a first pass; run LLM-as-judge only on probes where similarity drops below 0.85. This keeps canary costs near zero for most PRs and reserving judgment for the edge cases that actually warrant it.
+
+### Multi-timescale Operation
+
+Running the Curator on a single cadence produces two failure modes: too frequent and you overwhelm reviewers, too infrequent and friction accumulates invisibly. Use three loops:
+
+| Loop | Trigger | Action |
+|---|---|---|
+| Real-time | PostStop hook fires | Append friction event to local signal store |
+| Weekly | Cron (Saturday 02:00) | Curator aggregates the week, generates PR if signal threshold met |
+| Quarterly | Manual | Constitutional audit: check rule overlap, archive dormant skills, review profile consolidation candidates |
+
+The quarterly loop is not automatable in any useful way. It requires reading the system's actual behavior, not just its logged signals.
+
+### Signal Locality Decision
+
+Where friction signals live determines what the Curator can access. Three options:
+
+| Option | How it works | Best for |
+|---|---|---|
+| **A. Local cron** | Signals stay on the developer's machine; Curator runs as a macOS launchd job or local cron | Solo dev, privacy-first, no infra to maintain |
+| **B. Pushed signal store** | PostStop hook pushes anonymized signals to a private repo or S3 bucket; Curator runs in CI | Teams of 5+, multi-dev reconciliation required (Section 14) |
+| **C. Hosted dev env** | Signals land in a shared environment (Codespaces, Coder) by default | Teams already on hosted dev infrastructure |
+
+Option A is the right default for solo developers. Option B is necessary for any team that wants cross-developer pattern analysis or multi-dev profile reconciliation; the signal store should be a private repo, not a SaaS platform, to keep sensitive path and tooling data off third-party servers. Option C is only worth considering if the team is already committed to hosted dev environments for other reasons.
+
+### Suggestion Suppression
+
+A suggestion that appears in three consecutive reports without any action taken should change state: it either moves to "pending human decision" with a blocking flag in the next PR, or it gets closed as "won't fix" with a documented reason. Allowing suggestions to repeat silently is the same failure mode as the open loop, just more subtle.
+
+---
+
+## 12. Ejection: Disciplined De-engineering
+
+Every part of the context engineering stack helps you add more: more rules, more skills, more profile sections. None of it helps you remove what stopped working. This is the missing half of the discipline, and its absence is the reason Level 5 systems silently degrade.
+
+Context debt accumulates through addition. A rule written for a sprint six months ago may conflict with three newer rules, fire on edge cases the author never anticipated, and generate friction on every session. Without an ejection mechanism, it stays forever because removing it feels risky and auditing it takes time nobody has.
+
+### Ejection Heuristics
+
+Three metrics drive ejection candidates:
+
+**Activation threshold**: rules that have not fired in the past N months are likely dead weight. The signal: if the pattern they prevent hasn't appeared in the friction log, either the rule is working perfectly or nobody writes code that triggers it. Both cases suggest dormancy. Default: 3 months for skills, 6 months for rules.
+
+**ROI tracking**: skills where the friction they produce (from overly strict enforcement, wrong-context triggers) exceeds the friction they prevent. The signal: the skill appears in `active_skills` fields of friction events more often than it appears in "resolved" events. Negative ROI over 4+ weeks is an ejection candidate.
+
+**Profile overlap**: when a rule appears in more than 80% of individual developer profiles, it belongs in the shared config rather than in each profile. This is a consolidation proposal, not an ejection, but it reduces duplicate maintenance surface.
+
+### Ejection vs. Archive
+
+Ejection does not mean deletion. The Archive Pattern (Section 8) established the institutional memory reason for keeping retired rules with a retirement note. Ejection is the *automated detection* of what should be archived. The Curator flags candidates; a human makes the final call and moves the rule to `CLAUDE-archive.md` with a date and reason.
+
+No commercial observability tool (Braintrust, Langfuse, Helicone, LangSmith) implements this pattern. They track what happened; they do not track what your configuration contains nor suggest removing the parts of it that are causing harm. The ejection mechanism is the discipline that commercial tools skip because it requires knowing your config schema, not just your prompt history.
+
+---
+
+## 13. Constitutional and Self-consistency Audits
+
+A config that grows without constraint eventually contradicts itself. Rule A says "always use ESLint for formatting". Rule B says "prefer Biome for speed". A new developer reads both and does neither, because the rules conflict and the system gives no signal that they conflict. Constitutional audits catch this before it compounds.
+
+### Constitutional Audit
+
+Before each Curator PR lands, run a constraint check against two targets: the proposed change vs. the existing rule set, and the proposed change vs. an explicit `constitution.md`.
+
+```yaml
+# .claude/constitution.md (example)
+invariants:
+  - id: no-auto-commit
+    rule: "Never commit without explicit user request"
+    rationale: "2024-incident: automated commit bypassed review gate"
+  - id: no-destructive-without-confirm
+    rule: "Never run rm, DROP, or force-push without confirmation"
+    rationale: "Production safety baseline"
+  - id: diff-before-merge
+    rule: "Always show diff before applying multi-file changes"
+    rationale: "Preserves human review in the loop"
+```
+
+The constitutional check is two queries: does the proposed rule contradict any invariant, and does it conflict with any existing rule in `.claude/rules/`? Both queries can run as Claude prompts with the constitution and rule list as context. This costs a few hundred tokens per Curator run and prevents rule conflicts from silently accumulating.
+
+The lineage of this pattern is Constitutional AI (Anthropic, 2022) and RLAIF: using a high-level value document to constrain a lower-level generation process. The transposition here is from output alignment (checking a model's responses) to config alignment (checking a rule system's internal consistency). The mechanism is simpler because the inputs are shorter and fully deterministic.
+
+### Self-consistency Check
+
+Systems that modify themselves accumulate a specific failure mode: the documentation claims a state that no longer matches reality. On a production ACE installation, the file `ace-improvement-loop.md` claimed "skills versioning 100% complete as of 2026-03-04". The actual state, measured six weeks later, was 20 out of 114 skills versioned (17%). The gap persisted because nobody audited the claims the system made about itself.
+
+The self-consistency check runs weekly, separately from the Curator. It reads the claims in your ACE documentation and verifies them against the measured state:
+
+| Claim type | How to verify |
+|---|---|
+| "N rules active" | `find .claude/rules -name "*.md" \| wc -l` |
+| "Skills versioning X% complete" | `grep -l "^version:" .claude/skills/*/SKILL.md \| wc -l` divided by total skills |
+| "Last curator run: date" | Check the most recent Curator PR creation date in git log |
+| "Friction trending down" | Compare 4-week moving average from signal store |
+
+When a claim diverges from the measured state by more than 10%, the check appends a "Self-consistency violations" section to the next Curator report. This is not a failure state; it is the system doing its job. Documentation rot is normal. Catching it weekly is not.
+
+---
+
+## 14. Multi-dev Profile Reconciliation
+
+Profile-based assembly (Section 5) solves the N-devs × M-tools fragmentation problem by giving each developer a personal profile. Over time, a new problem emerges: individual profiles diverge. Developer A's profile adds a rule preventing direct production database access. Developer B adds the same rule two weeks later, worded slightly differently. Developer C never adds it. The rule that should be in the shared config ends up duplicated, inconsistent, and unenforceable.
+
+This is specific to hierarchical config systems like Claude Code's three-tier structure (user `~/.claude/CLAUDE.md` + project `CLAUDE.md` + plugin rules). No commercial LLMOps tool solves this because none of them operates at the granularity of individual rule files across a team's config hierarchy.
+
+### Detection
+
+The reconciliation check scans all active developer profiles and identifies rules that appear in more than 50% of them:
+
+```bash
+# profile-reconcile.sh
+PROFILES_DIR="${1:-.claude/profiles}"
+THRESHOLD="${2:-0.5}"
+
+all_rules=$(find "$PROFILES_DIR" -name "*.yaml" -exec yq '.includes[]' {} \; | sort | uniq -c | sort -rn)
+total_profiles=$(find "$PROFILES_DIR" -name "*.yaml" | wc -l)
+
+while IFS= read -r line; do
+  count=$(echo "$line" | awk '{print $1}')
+  rule=$(echo "$line" | awk '{print $2}')
+  ratio=$(echo "scale=2; $count / $total_profiles" | bc)
+  if (( $(echo "$ratio >= $THRESHOLD" | bc -l) )); then
+    echo "HOIST CANDIDATE ($count/$total_profiles profiles): $rule"
+  fi
+done <<< "$all_rules"
+```
+
+A rule that appears in 4 out of 5 developer profiles belongs in the project-level `CLAUDE.md`, not in four separate profiles.
+
+### Preservation
+
+Not everything should be hoisted. Personal preferences stay personal: tone settings, verbosity levels, preferred explanation depth, language choices. The reconciliation check distinguishes behavioral rules (what Claude does) from preference rules (how Claude communicates). Behavioral rules above the threshold are hoist candidates; preference rules are never touched.
+
+For a team of 5 or more developers, run the reconciliation check monthly. For teams above 10, run it as part of the quarterly constitutional audit. The output is a list of hoist candidates with a proposed diff for the shared config; a human reviews and applies. The check does not modify any file automatically.
+
+---
+
+## 15. Token Audit Workflow
+
+Context engineering theory only converts to real gains once you measure your actual overhead. Most developers discover they are loading 40-60K tokens of fixed context before any user task begins: configuration files, rules, hooks output, memory files, and the Claude Code system prompt all compound. This section provides a reproducible audit workflow that takes under five minutes and produces an actionable plan.
+
+### Real-World Session Benchmarks
+
+Before auditing your overhead, calibrate against what practitioners observe on real codebases. The figures below come from heavy users on Max 200 plans running Opus 4.7 at high effort. Treat them as upper-range references: the same tasks at Sonnet-level effort run 30-50% lower.
+
+**Per-turn (input + output combined)**
+
+| Task type | Typical range |
+|-----------|---------------|
+| Simple question, 1-2 tool calls | 10-30K tokens |
+| Targeted edit with file reads | 30-80K tokens |
+| Feature implementation with exploration | 100-300K tokens |
+| Heavy investigation (MCP, multi-agent, Datadog) | 300K-1M+ tokens |
+
+**Per-session (full conversation)**
+
+| Session type | Typical range |
+|--------------|---------------|
+| Quick fix | 100-300K tokens |
+| Complete PR with tests | 500K-2M tokens |
+| Long session with compaction | 5M-20M+ tokens |
+
+The dominant cost driver is input tokens, not output. A 1,000-line file re-read five times in the same session adds roughly 50K input tokens on its own. MCP tools that return verbose JSON (Notion, Datadog, GitHub API responses) compound this quickly: a single Datadog query can push 20-50K tokens into context before the model even processes the data.
+
+Team-level perspective: in a Slack community survey of Claude Code power users (May 2026), individual heavy users reported 300-430M tokens per day on complex agentic workflows; median team usage ran closer to 40K tokens per request across a mixed team (simple and complex tasks combined), with heavy users reaching 85K+.
+
+Sub-agents shift the math. Each sub-agent operates in a shorter, focused context window, so per-agent token cost is lower. Total cost across all agents in a complex workflow is typically higher than a single long session because you are spawning many agents. What improves is quality and parallelism, not raw token efficiency.
 
 ### What Counts as Fixed Context
 
@@ -1816,7 +2078,7 @@ clearly whether the infrastructure investment is justified.
 
 ---
 
-## 11. Research Patterns: What the Literature Shows
+## 16. Research Patterns: What the Literature Shows
 
 Applied context engineering draws from academic research on how language models process long inputs. Four findings have practical implications for how you structure context in production agents.
 
@@ -1910,7 +2172,244 @@ The difference between claim-source mapping as a QA mechanism vs as a compliance
 
 ---
 
-## 12. Token Compression Tools
+## 17. Attention Mechanics & Reliability
+
+Claude's attention is not uniform across the context window. Position within the prompt measurably affects whether information is used. This section covers the mechanics, the evidence behind them, and the patterns that compensate.
+
+---
+
+### The Lost-in-the-Middle Problem
+
+Research by Liu et al. (2023, arXiv:2307.03172) examined how large language models use information at different positions within long contexts. The finding: retrieval accuracy follows a U-shaped curve. Information placed at the start or end of a long context is recalled significantly more accurately than information placed in the middle.
+
+For Claude specifically, NIAH (Needle-in-a-Haystack) benchmarks on the 100K context window showed that passage retrieval accuracy dropped from 98% for documents placed at the start or end to 27% for documents placed in the middle, a 71-point gap. Subsequent model releases improved middle-context recall, but the U-shaped bias persists at scale.
+
+**Practical consequence:** Any information the model needs to use reliably should not be buried in the middle of a long context.
+
+---
+
+### Primacy and Recency Placement
+
+The two high-attention zones are the beginning (primacy) and the end (recency) of the context window. The sandwich pattern exploits both:
+
+```
+[System prompt — persistent constraints, persona, critical rules]
+[User's long document or retrieved context — middle zone]
+[End of user message — restate the task + any constraints that must hold]
+```
+
+For documents long enough that the middle-zone penalty matters (roughly above 20,000 tokens), place the most critical information at both ends:
+
+```python
+def build_analysis_prompt(document: str, critical_facts: list[str]) -> str:
+    facts_block = "\n".join(f"- {f}" for f in critical_facts)
+    
+    return f"""CRITICAL FACTS (reference throughout your analysis):
+{facts_block}
+
+DOCUMENT TO ANALYZE:
+{document}
+
+REMINDER — apply these critical facts in your analysis:
+{facts_block}
+
+Now produce the analysis."""
+```
+
+Repeating critical facts at the end is not redundant. It compensates for the middle-zone attention drop on the primary document.
+
+**Per-section passes for very long documents:**
+
+For documents above 50,000 tokens, a single-pass analysis risks missing content in the middle sections. The per-section + integration pattern:
+
+```python
+def analyze_long_document(client, document: str, section_size: int = 8000) -> str:
+    sections = split_into_sections(document, max_tokens=section_size)
+    section_analyses = []
+    
+    for i, section in enumerate(sections):
+        response = client.messages.create(
+            model="claude-opus-4-5",
+            max_tokens=1024,
+            messages=[{
+                "role": "user",
+                "content": (
+                    f"Analyze section {i+1} of {len(sections)}:\n\n{section}\n\n"
+                    f"Focus on key facts, risks, and obligations. "
+                    f"Note: this is one section of a longer document."
+                )
+            }]
+        )
+        section_analyses.append(response.content[0].text)
+    
+    # Integration pass with all section summaries in scope
+    integration_prompt = "\n\n".join([
+        f"SECTION {i+1} ANALYSIS:\n{analysis}"
+        for i, analysis in enumerate(section_analyses)
+    ])
+    
+    final_response = client.messages.create(
+        model="claude-opus-4-5",
+        max_tokens=2048,
+        messages=[{
+            "role": "user",
+            "content": (
+                f"You have {len(sections)} section analyses from a single document. "
+                f"Synthesize them into a complete analysis:\n\n{integration_prompt}"
+            )
+        }]
+    )
+    
+    return final_response.content[0].text
+```
+
+Each section analysis is short and keeps the relevant content in the primacy position. The integration pass works on summaries rather than the full document, keeping everything within high-attention range.
+
+---
+
+### Context Window Size vs Attention Quality
+
+Larger context windows do not mean better comprehension of large inputs. Attention quality degrades before the context window fills. In practice:
+
+- Claude 3.5 Sonnet: noticeable quality degradation begins around 50,000-70,000 tokens of effective content
+- Claude 3 Opus: similar degradation threshold, with a stronger middle-zone penalty
+- Models with 1M-token windows: the window size enables more data to be present, not necessarily better use of that data
+
+The misconception is treating context window size as a quality guarantee. A 200K-token input does not get the same per-token attention quality as a 10K-token input. For tasks requiring precise use of scattered facts, a well-structured 30K prompt often outperforms a raw-dump 200K prompt.
+
+**Design rule:** fit the context to the task, not the task to the context.
+
+---
+
+### Persistent Facts Block
+
+The persistent facts block is a structured section, placed at the start of the system prompt, containing facts the model must reference throughout the conversation. Unlike retrieval, it is verbatim inclusion: the facts are always in the primacy position, always in scope, and compatible with prompt caching.
+
+```python
+PERSISTENT_FACTS = """
+## Reference: Company Context
+
+Entity: Acme Corp (Delaware C-Corp, EIN: 12-3456789)
+Fiscal year end: December 31
+Applicable law: Delaware corporate law, US federal regulations
+Jurisdiction for disputes: Court of Chancery, Delaware
+Authorized shares: 10,000,000 common @ $0.001 par
+"""
+
+system_prompt = f"""{PERSISTENT_FACTS}
+
+You are a contract analysis assistant. Use the company context above for all entity references.
+[rest of system prompt]
+"""
+```
+
+Persistent facts blocks are prompt-cache friendly: because they appear at a fixed position with static content, Anthropic's prompt caching will cache them after the first call, reducing cost and latency on subsequent turns.
+
+Keep the persistent facts block under 500 tokens. Beyond that, retrieval with re-ranking is more effective because the block itself starts falling into the middle zone.
+
+---
+
+### Scratchpad Pattern
+
+The scratchpad pattern gives the model persistent working memory across turns without relying on context accumulation. A synthetic assistant message at the start of the conversation holds structured state; the orchestrator updates it programmatically after each turn.
+
+```python
+def initialize_scratchpad(task_spec: dict) -> str:
+    return f"""<scratchpad>
+<task>{task_spec['description']}</task>
+<status>in_progress</status>
+<completed_steps>[]</completed_steps>
+<pending_steps>{json.dumps(task_spec['steps'])}</pending_steps>
+<working_notes></working_notes>
+</scratchpad>"""
+
+def update_scratchpad(scratchpad: str, updates: dict) -> str:
+    for key, value in updates.items():
+        scratchpad = re.sub(
+            f"<{key}>.*?</{key}>",
+            f"<{key}>{value}</{key}>",
+            scratchpad,
+            flags=re.DOTALL
+        )
+    return scratchpad
+
+# Conversation structure:
+messages = [
+    {"role": "assistant", "content": initialize_scratchpad(task)},
+    {"role": "user", "content": "Continue the task from your scratchpad."}
+]
+
+# After each turn, update the scratchpad with new state
+new_scratchpad = update_scratchpad(
+    messages[0]["content"],
+    {
+        "completed_steps": json.dumps(completed),
+        "pending_steps": json.dumps(remaining),
+        "working_notes": latest_notes
+    }
+)
+messages[0]["content"] = new_scratchpad
+```
+
+The scratchpad stays in the primacy position (it is the first message) across all turns. Working notes accumulate there rather than growing the conversation history.
+
+**Scratchpad vs rolling summary:** Use a scratchpad when you need structured state with programmatic update. Use rolling summaries when the accumulated context is unstructured conversation and you need to compress it.
+
+---
+
+### Rolling Context Summaries
+
+As conversation history grows, older turns lose relevance but consume tokens. Rolling context summaries compress completed phases into a compact record before they drift into the middle zone.
+
+```python
+SUMMARY_TRIGGER_RATIO = 0.65  # summarize when context reaches 65% capacity
+
+def maybe_summarize_history(
+    client,
+    messages: list[dict],
+    context_limit: int,
+    current_tokens: int
+) -> list[dict]:
+    if current_tokens / context_limit < SUMMARY_TRIGGER_RATIO:
+        return messages
+    
+    # Separate messages to summarize from recent messages to keep verbatim
+    keep_recent = 4  # keep last 4 turns verbatim
+    to_summarize = messages[:-keep_recent]
+    to_keep = messages[-keep_recent:]
+    
+    # Extract key facts before summarizing
+    facts_response = client.messages.create(
+        model="claude-haiku-4-5",
+        max_tokens=512,
+        messages=[
+            {
+                "role": "user",
+                "content": (
+                    f"Extract key facts, decisions, and open items from this conversation "
+                    f"history as a compact list:\n\n"
+                    + "\n".join(f"{m['role']}: {m['content']}" for m in to_summarize)
+                )
+            }
+        ]
+    )
+    key_facts = facts_response.content[0].text
+    
+    summary_message = {
+        "role": "assistant",
+        "content": f"<conversation_summary>\n{key_facts}\n</conversation_summary>"
+    }
+    
+    return [summary_message] + to_keep
+```
+
+Extract key facts before summarizing, not from the summary. Summaries lose edge cases and boundary conditions that often matter. A facts extraction pass with a smaller model (Haiku) is cheap and preserves more signal.
+
+Trigger at 65% of the context limit rather than waiting for the 80% auto-compact threshold. Proactive compression keeps you in control of what is preserved.
+
+---
+
+## 18. Token Compression Tools
 
 The previous sections focus on what to put in context. This section covers tooling that compresses what enters context at the pipeline level — reducing token volume before Claude ever processes it. These tools complement CLAUDE.md authorship: good context engineering reduces noise at design time, compression tools reduce volume at runtime.
 

@@ -3,8 +3,8 @@
 # Source: guide/ultimate-guide.md
 # Purpose: Condensed index for LLMs to quickly answer user questions about Claude Code
 
-version: "3.41.0"
-updated: "2026-05-18"
+version: "3.41.1"
+updated: "2026-06-10"
 
 # ════════════════════════════════════════════════════════════════
 # DEEP DIVE - Line numbers in guide/ultimate-guide.md
@@ -69,7 +69,7 @@ deep_dive:
   agent_teams_large_justified: "guide/workflows/agent-teams.md:120"  # Pattern #4: when >5 agents are justified
   # Settings Reference (comprehensive settings.json + env vars)
   settings_reference: "guide/core/settings-reference.md"
-  settings_reference_description: "60+ settings.json keys organized into 13 sections (Core, Permissions, MCP, Sandbox, Plugins, Model, Display/UX, Auth, Attribution, Worktrees, AWS/Cloud) + 100+ environment variables across 13 categories. Unverified entries marked ⚠️; schema-only keys marked 📋."
+  settings_reference_description: "60+ settings.json keys organized into 13 sections (Core, Permissions, MCP, Sandbox, Plugins, Model, Display/UX, Auth, Attribution, Worktrees, AWS/Cloud) + 190+ environment variables across 17 categories (Auth, Model, Cloud Providers, Timeouts, Behavior, Context, Telemetry, OpenTelemetry, Feature Toggles, Prompt Caching, MCP, Proxy/Network, UI/Display, Plugins, SDK/Headless, Agent Teams). Synced to v2.1.162. Unverified entries marked ⚠️; schema-only keys marked 📋."
   # Glossary (alphabetical term reference)
   glossary: "guide/core/glossary.md"
   glossary_description: "120+ terms: Claude Code-specific, community-coined patterns, AI engineering concepts. Alphabetical table with Category + Subcategory. Excludes standard CS/DevOps terms."
@@ -83,6 +83,29 @@ deep_dive:
   context_engineering_lifecycle: "guide/core/context-engineering.md#6-context-lifecycle"
   context_engineering_quality: "guide/core/context-engineering.md#7-quality-measurement"
   context_engineering_reduction: "guide/core/context-engineering.md#8-context-reduction-techniques"
+  context_engineering_maturity: "guide/core/context-engineering.md#9-maturity-assessment"
+  context_engineering_maturity_description: "L0-L5 six-level maturity framework with self-assessment questions and recommended next actions per level."
+  context_signal_taxonomy: "guide/core/context-engineering.md#10-signal-taxonomy-and-causal-attribution"
+  context_signal_taxonomy_description: "Five-category friction signal taxonomy (syntactic/semantic/procedural/alignment/performance) + YAML event schema + per-pattern tracking dict. Replaces flat friction_score."
+  context_loop_closure: "guide/core/context-engineering.md#11-loop-closure-pr-based-curation"
+  context_loop_closure_description: "PR-based Curator mechanism: diff + canary A/B results + friction evidence + suggestion escalation. Multi-timescale (real-time/weekly/quarterly). Signal locality options (local cron / pushed store / hosted env)."
+  context_ejection: "guide/core/context-engineering.md#12-ejection-disciplined-de-engineering"
+  context_ejection_description: "Automated detection of dormant rules and negative-ROI skills for archival. Three heuristics: activation threshold, ROI tracking, profile overlap >80%."
+  context_self_audit: "guide/core/context-engineering.md#13-constitutional-and-self-consistency-audits"
+  context_self_audit_description: "Constitutional audit (pre-PR rule conflict check against constitution.md) + self-consistency check (weekly verification that ACE documentation claims match measured state)."
+  context_multidev_reconciliation: "guide/core/context-engineering.md#14-multi-dev-profile-reconciliation"
+  context_multidev_reconciliation_description: "Detection of rules present in >50% of individual profiles → hoist to shared config. Preserves personal preference rules. Bash script included."
+  context_engineering_token_audit: "guide/core/context-engineering.md#15-token-audit-workflow"
+  context_engineering_research: "guide/core/context-engineering.md#16-research-patterns-what-the-literature-shows"
+  context_engineering_attention_mechanics: "guide/core/context-engineering.md#17-attention-mechanics--reliability"
+  context_engineering_attention_description: "Lost-in-the-middle mechanics (Liu et al. 2023, arXiv:2307.03172, U-shaped curve, 71-point gap), primacy/recency placement, per-section pass, persistent facts block (prompt-cache compatible), scratchpad, rolling summaries at 65% threshold."
+  context_lost_in_middle: "guide/core/context-engineering.md:2154"
+  context_primacy_recency_placement: "guide/core/context-engineering.md:2183"
+  context_persistent_facts_block: "guide/core/context-engineering.md:2233"
+  context_scratchpad_pattern: "guide/core/context-engineering.md:2258"
+  context_rolling_summaries: "guide/core/context-engineering.md:2305"
+  context_window_degradation_threshold: "50-70K tokens effective even in 200K-window models; see guide/core/context-engineering.md:2215"
+  context_engineering_compression_tools: "guide/core/context-engineering.md#18-token-compression-tools"
   context_engineering_audit_tool: "tools/context-audit-prompt.md"
   # Setup Audit Tool (orchestrates all audit skills)
   setup_audit_tool: "tools/audit-prompt.md"
@@ -92,6 +115,15 @@ deep_dive:
   setup_audit_delegated_skills: ["token-audit", "eval-rules", "eval-skills", "audit-agents-skills", "security-check"]
   setup_audit_scope_flag: "--include-global (extends to ~/.claude/ and ~/.claude.json)"
   setup_audit_time: "5-8 min (all skills installed) | 3-4 min (fallback mode)"
+  # Agent Harness Engineering (new May 2026)
+  agent_harness_guide: "guide/core/agent-harness.md"
+  agent_harness_nine_components: "guide/core/agent-harness.md#2-the-nine-components"
+  agent_harness_lethal_trifecta: "guide/core/agent-harness.md#3-the-lethal-trifecta-security-model"
+  agent_harness_cicd: "guide/core/agent-harness.md#4-cicd-agentic-patterns"
+  agent_harness_observability: "guide/core/agent-harness.md#6-observability-stack"
+  agent_harness_creator_verifier: "guide/core/agent-harness.md#8-creator-verifier-pattern"
+  agent_harness_three_properties: "guide/core/agent-harness.md#1-three-foundational-properties"
+  agent_harness_digital_twin: "guide/core/agent-harness.md#5-digital-twin-testing"
   context_engineering_examples: "examples/context-engineering/"
   context_engineering_assembler: "examples/context-engineering/assembler.ts"
   context_engineering_profile_template: "examples/context-engineering/profile-template.yaml"
@@ -105,6 +137,36 @@ deep_dive:
   context_ace_pipeline: "guide/core/context-engineering.md#6-context-lifecycle"
   context_path_scoping: "guide/core/context-engineering.md#4-modular-architecture"
   context_maturity_model: "guide/core/context-engineering.md#7-quality-measurement"
+  # Memory Systems (canonical consolidated reference — guide/core/memory-systems.md)
+  memory_systems_guide: "guide/core/memory-systems.md"
+  memory_systems_guide_description: "Canonical reference for all memory patterns: native stack, cross-session tools, team sharing, multi-agent, architecture patterns, risks, decision frameworks, benchmarks."
+  memory_systems_tldr: "guide/core/memory-systems.md#1-tldr-the-three-track-model"
+  memory_systems_native_stack: "guide/core/memory-systems.md#2-native-claude-code-memory-stack"
+  memory_systems_claudemd: "guide/core/memory-systems.md#21-claudemd-three-levels"
+  memory_systems_auto_memory: "guide/core/memory-systems.md#22-auto-memory-v21594"
+  memory_systems_auto_dream: "guide/core/memory-systems.md#23-auto-dream-background-consolidation"
+  memory_systems_agent_memory: "guide/core/memory-systems.md#24-agent-memory-frontmatter"
+  memory_systems_cross_session: "guide/core/memory-systems.md#3-cross-session-tools-single-user"
+  memory_systems_claude_mem: "guide/core/memory-systems.md#31-claude-mem"
+  memory_systems_agentmemory: "guide/core/memory-systems.md#32-agentmemory"
+  memory_systems_icm: "guide/core/memory-systems.md#33-icm-infinite-context-memory"
+  memory_systems_kairn: "guide/core/memory-systems.md#34-kairn"
+  memory_systems_doobidoo: "guide/core/memory-systems.md#35-doobidoo-mcp-memory-service"
+  memory_systems_openMemory: "guide/core/memory-systems.md#36-openmemory-mcp-mem0ai"
+  memory_systems_tool_comparison: "guide/core/memory-systems.md#38-master-comparison-table"
+  memory_systems_team_sharing: "guide/core/memory-systems.md#4-team-sharing"
+  memory_systems_trinity: "guide/core/memory-systems.md#41-the-trinity-claudemd--mcpjson--skills"
+  memory_systems_mem0_cloud: "guide/core/memory-systems.md#43-mem0-cloud-mcp"
+  memory_systems_zep: "guide/core/memory-systems.md#44-zep--graphiti"
+  memory_systems_team_gap: "guide/core/memory-systems.md#47-the-structural-team-memory-gap"
+  memory_systems_multi_agent: "guide/core/memory-systems.md#5-multi-agent-shared-memory"
+  memory_systems_architecture_patterns: "guide/core/memory-systems.md#6-architecture-patterns"
+  memory_systems_risks: "guide/core/memory-systems.md#7-risks-and-security"
+  memory_systems_memory_poisoning: "guide/core/memory-systems.md#71-memory-poisoning-prompt-injection"
+  memory_systems_decision: "guide/core/memory-systems.md#8-decision-frameworks"
+  memory_systems_decision_flowchart: "guide/core/memory-systems.md#81-decision-flowchart"
+  memory_systems_benchmarks: "guide/core/memory-systems.md#9-benchmarks-and-evaluation"
+  memory_systems_open_problems: "guide/core/memory-systems.md#10-open-problems"
   # Team Configuration at Scale (Profile-Based Module Assembly)
   team_ai_instructions_section: "guide/ultimate-guide.md#35-team-configuration-at-scale"
   team_ai_instructions_workflow: "guide/workflows/team-ai-instructions.md"
@@ -195,6 +257,12 @@ deep_dive:
   bridge_schema: "examples/scripts/bridge-plan-schema.json"
   bridge_guide: "guide/ultimate-guide.md:20003"
   # Cost optimization - RTK (Rust Token Killer)
+  # Cost Optimization Levers table (Added 2026-06-10)
+  cost_levers_table: "guide/ultimate-guide.md:18891"
+  cost_levers_summary: "6 levers: monitoring, output compression, model routing, prompt caching, batch processing, semantic pre-indexing. Native CC vs API/SDK columns."
+  batch_api_cost_lever: "guide/core/architecture.md#message-batches-api"
+  batch_api_savings: "50% cheaper, async, 24h window, up to 100 requests per batch"
+  routellm_citation: "arXiv:2406.18665 (ICLR 2025) — 85% cost reduction on MT-Bench vs always-strong routing, 95% GPT-4 performance"
   rtk_upstream: "https://github.com/rtk-ai/rtk"
   rtk_website: "https://www.rtk-ai.app/"
   rtk_evaluation: "docs/resource-evaluations/rtk-evaluation.md"
@@ -264,7 +332,7 @@ deep_dive:
   remarkable_getting_started: "guide/ecosystem/remarkable-ai.md#15-par-où-commencer"
   remarkable_community: "https://github.com/reHackable/awesome-reMarkable"
   # Whitepapers (FR + EN) — 9 focused whitepapers on Claude Code
-  whitepapers_url: "https://www.florian.bruniaux.com/guides"
+  whitepapers_url: "https://cc.bruniaux.com/whitepapers/"
   whitepapers_fr: "whitepapers/fr/"  # FR sources (Quarto .qmd)
   whitepapers_en: "whitepapers/en/"  # EN sources (Quarto .qmd)
   whitepapers_topics: "foundations, prompting, customization, security, architecture, team, privacy, reference, agent-teams"
@@ -276,6 +344,19 @@ deep_dive:
   learning_embracing_ai: "guide/roles/learning-with-ai.md:623"
   learning_30day_plan: "guide/roles/learning-with-ai.md:815"
   learning_red_flags: "guide/roles/learning-with-ai.md:612"
+  # AI Roles (guide/roles/ai-roles.md)
+  ai_roles_guide: "guide/roles/ai-roles.md"
+  ai_roles_spec_engineer: "guide/roles/ai-roles.md#17-spec-engineer"
+  ai_roles_agent_identity_architect: "guide/roles/ai-roles.md#18-agent-identity-architect"
+  ai_roles_eval_engineer: "guide/roles/ai-roles.md#19-ai-eval-engineer"
+  ai_roles_harness_engineer: "guide/roles/ai-roles.md#10-harness-engineer"
+  ai_roles_career_matrix: "guide/roles/ai-roles.md#20-career-decision-matrix"
+  # Adoption & L0-L5 (guide/roles/adoption-approaches.md)
+  adoption_guide: "guide/roles/adoption-approaches.md"
+  adoption_l0_l5_shapiro: "guide/roles/adoption-approaches.md#the-l0-l5-scale-where-is-your-team"
+  adoption_jcurve: "guide/roles/adoption-approaches.md#the-j-curve-you-will-hit-at-l2l3"
+  adoption_metr_rct: "guide/roles/adoption-approaches.md#the-metr-calibration"
+  adoption_deputydev: "guide/roles/adoption-approaches.md#deputydev-enterprise-cohort"
   # Productivity Research RCTs
   productivity_rct_metr: "guide/roles/learning-with-ai.md:925"  # METR 2025: experienced devs 19% slower on large codebases despite perceiving 20% faster
   productivity_rct_echoes: "guide/roles/learning-with-ai.md:926"  # Borg 2025: 30.7% faster (median), ~55.9% habitual users, no maintainability impact downstream
@@ -388,6 +469,23 @@ deep_dive:
   enterprise_governance_hook: "examples/hooks/bash/governance-enforcement-hook.sh"
   enterprise_governance_audience: "Tech leads, engineering managers, security officers"
   enterprise_governance_scope: "Org-level policy (vs security-hardening.md = individual dev security)"
+  # Data Privacy & Retention (guide/security/data-privacy.md) - Added 2026-06-10
+  data_privacy_guide: "guide/security/data-privacy.md"
+  data_privacy_retention_summary: "guide/security/data-privacy.md#tl-dr---retention-summary"
+  data_privacy_data_flow: "guide/security/data-privacy.md#1-understanding-the-data-flow"
+  data_privacy_retention_policies: "guide/security/data-privacy.md#2-anthropic-retention-policies"
+  data_privacy_zdr: "guide/security/data-privacy.md#tier-4-zero-data-retention-zdr"
+  data_privacy_known_risks: "guide/security/data-privacy.md#3-known-risks"
+  data_privacy_bug_command: "guide/security/data-privacy.md#risk-4-the-bug-command-sends-everything-retained-5-years"
+  data_privacy_browser_native_messaging: "guide/security/data-privacy.md#risk-6-claude-desktop-browser-integration"
+  data_privacy_protective_measures: "guide/security/data-privacy.md#4-protective-measures"
+  data_privacy_file_exclusions: "guide/security/data-privacy.md#42-configure-file-exclusions"
+  data_privacy_telemetry_optout: "guide/security/data-privacy.md#44-opt-out-of-telemetry-and-error-reporting"
+  data_privacy_enterprise_zdr: "guide/security/data-privacy.md#6-enterprise-considerations"
+  data_privacy_gdpr_hipaa: "guide/security/data-privacy.md#when-to-use-enterprise-api-zdr"
+  data_privacy_checklist: "guide/security/data-privacy.md#quick-checklist"
+  data_privacy_ip_considerations: "guide/security/data-privacy.md#8-intellectual-property-considerations"
+  data_privacy_description: "Data flow, retention tiers (5y/30d/ZDR), known risks (/bug command, .env exposure, MCP DB), protective measures, GDPR/HIPAA/PCI compliance"
   # Third-Party Tools (guide/ecosystem/third-party-tools.md) - Added 2026-02-01
   third_party_tools_guide: "guide/ecosystem/third-party-tools.md"
   third_party_tools_cost_tracking: "guide/ecosystem/third-party-tools.md:42"
@@ -433,6 +531,17 @@ deep_dive:
   third_party_mcp2cli_stars: "1900"
   third_party_mcp2cli_status: "third_party | active | dev_single_tenant | cli_first_pattern | Show_HN_Best_March_2026"
   third_party_mcp2cli_note: "96-99% schema-token reduction benchmarked independently (Firecrawl, Scalekit, CircleCI). Born from 2026 MCP backlash. Caution: 4+ forks with same name — knowsuchagency is the reference. Not for enterprise multi-tenant OAuth/audit."
+  third_party_mcp2cli_evaluation: "docs/resource-evaluations/2026-03-17-mcp2cli-token-optimization.md"
+  third_party_mcp2cli_score: "3/5"
+  # MCP vs CLI vs Skills Decision Guide (Added 2026-05-22)
+  mcp_vs_cli_guide: "guide/ecosystem/mcp-vs-cli.md"
+  mcp_vs_cli_tradeoffs: "guide/ecosystem/mcp-vs-cli.md#tradeoffs"
+  mcp_vs_cli_decision_dimensions: "guide/ecosystem/mcp-vs-cli.md#the-four-decision-dimensions"
+  mcp_vs_cli_situation_table: "guide/ecosystem/mcp-vs-cli.md#guidance-by-situation"
+  mcp_vs_cli_token_cost: "guide/ecosystem/mcp-vs-cli.md#token-cost-of-mcp-schemas--what-the-numbers-look-like"
+  mcp_vs_skills: "guide/ecosystem/mcp-vs-cli.md#mcp-vs-skills"
+  mcp_vs_skills_oauth_boundary: "guide/ecosystem/mcp-vs-cli.md#the-oauth-boundary"
+  mcp_vs_skills_note: "Skills (markdown workflows) and MCP (execution/auth) address different layers — not alternatives. OAuth 2.1 is MCP's structural advantage: skills cannot hold refresh tokens or complete PKCE flows."
   # Configuration Management & Backup (Added 2026-02-02)
   config_management_guide: "guide/ultimate-guide.md:4217"  # Section 3.1 Memory Files
   config_hierarchy: "guide/ultimate-guide.md:4336"  # Global → Project → Local precedence
@@ -523,6 +632,10 @@ deep_dive:
   programmatic_billing_effective: "2026-06-15"
   programmatic_billing_announced: "2026-05-13"
   programmatic_billing_affects: "claude -p, Agent SDK (Python+TS), GitHub Actions, OpenClaw/Hermes/Conductor, custom harnesses, CI/CD pipelines, scheduled automation"
+  # Agent Tools comparison page (Hermes, Codex CLI, Aider, Devin, SWE-agent, CrewAI, LangGraph, AutoGen)
+  agentic_tools_page: "guide/ecosystem/agentic-tools.md"
+  agentic_tools_decision_framework: "guide/ecosystem/agentic-tools.md#section-5-decision-framework"
+  agentic_tools_comparison_matrix: "guide/ecosystem/agentic-tools.md#full-comparison-matrix"
   programmatic_billing_unaffected: "Claude Code terminal (interactive), IDE integrations, web/desktop/mobile chat, human-in-the-loop workflows"
   programmatic_billing_credits: "Pro $20/mo | Max 5x $100/mo | Max 20x $200/mo — no rollover, not automatic (requires email activation)"
   programmatic_billing_overage_sonnet: "$3/MTok input, $15/MTok output (standard API rates)"
@@ -557,7 +670,7 @@ deep_dive:
   fast_mode_command: 720  # /fast in commands table
   fast_mode_api: 720  # API breaking changes section
   fast_mode_pricing: 1788  # Pricing table
-  fast_mode_behavior: "2.5x faster, 6x price, same Opus 4.6 model"
+  fast_mode_behavior: "2.5x faster, 2x price, Opus 4.8 model"
   # Sonnet 4.6 + 1M Context (Feb 2026) - Added 2026-02-18
   sonnet_4_6_default: 1887  # Pricing table, Sonnet 4.6 now default
   context_200k_vs_1m: 1793  # Decision guide: 200K vs 1M context window
@@ -769,7 +882,7 @@ deep_dive:
   gsd_note: "Overlap with existing patterns (Ralph Loop, Gas Town, BMAD)"
   # Resource Evaluations (added 2026-01-26, updated 2026-02-07)
   resource_evaluations_directory: "docs/resource-evaluations/"
-  resource_evaluations_count: 84
+  resource_evaluations_count: 86
   resource_evaluations_methodology: "docs/resource-evaluations/README.md"
   resource_evaluations_watchlist: "docs/resource-evaluations/watch-list.md"
   resource_evaluations_appendix: "guide/ultimate-guide.md:20886"
@@ -992,7 +1105,7 @@ deep_dive:
   agent_teams_best_practices: "guide/workflows/agent-teams.md:928"
   agent_teams_troubleshooting: "guide/workflows/agent-teams.md:1092"
   agent_teams_experimental_flag: "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true"
-  agent_teams_model_requirement: "Opus 4.6 minimum"
+  agent_teams_model_requirement: "Opus 4.8 recommended (Opus 4.6+ compatible)"
   agent_teams_sources:
     - "https://www.anthropic.com/news/claude-opus-4-6"
     - "https://www.anthropic.com/engineering/building-c-compiler"
@@ -1237,6 +1350,94 @@ deep_dive:
   skill_design_patterns_adaptive_mode: "guide/core/skill-design-patterns.md#adaptive-unifiedparallel-mode"
   # Credits & Attributions
   credits_guide: "guide/core/credits.md"
+  # ── CCA Gap Coverage (added 2026-05-24) ──────────────────────────────────────
+  # Anthropic API Patterns (architecture.md)
+  anthropic_api_patterns: "guide/core/architecture.md:1651"
+  anthropic_api_patterns_description: "Message Batches API (50% cost, 24h window, 100-req batch), tool_choice (auto/any/specific/none), strict-mode structured outputs (beta header, constrained decoding), nullable fields, extensible enums, detected_pattern."
+  message_batches_api: "guide/core/architecture.md:1658"
+  message_batches_cost: "50% of synchronous rate"
+  message_batches_window: "up to 24h, results kept 29 days"
+  message_batches_limit: "100 requests, 256MB max payload per batch"
+  message_batches_incompatible: "does NOT support multi-turn or tool_use continuation"
+  tool_choice_parameter: "guide/core/architecture.md:1732"
+  tool_choice_modes: "auto | any | {type: tool, name: X} | none"
+  tool_choice_forced_output: "tool_choice + forced tool name = guaranteed structured JSON output without beta header"
+  strict_mode_structured_outputs: "guide/core/architecture.md:1792"
+  strict_mode_beta_header: "anthropic-beta: output-schema-2025-02-19"
+  strict_mode_guarantees: "valid JSON, required fields present, correct types, no extra fields"
+  strict_mode_does_not_guarantee: "semantic accuracy, truthful values"
+  nullable_fields_pattern: "{type: [string, null]} prevents hallucinated defaults"
+  extensible_enum_pattern: "add 'other' + companion *_detail field for graceful overflow"
+  detected_pattern_field: "surfaces evidence chain for auditable classification pipelines"
+  max_turns_guidance: "guide/core/architecture.md:231"
+  max_turns_ranges: "5 (simple retrieval) | 20-30 (research) | 50+ (extended autonomous)"
+  # Prompt Engineering Patterns (ultimate-guide.md 2.10)
+  prompt_engineering_patterns: "guide/ultimate-guide.md:4338"
+  few_shot_prompting: "guide/ultimate-guide.md:4350"
+  few_shot_optimal_count: "2-4 examples; message-pair format for tool use tasks"
+  few_shot_null_handling: "include example with null field to prevent invented values"
+  few_shot_calibration: "near-miss examples reduce false positive rate in CI/review tasks"
+  few_shot_limits: "teaches style/format only; cannot enforce business rules or schema constraints"
+  validation_retry_loop: "guide/ultimate-guide.md:4404"
+  validation_retry_budget: "3 attempts; feedback triple: original doc + failed JSON + per-field error list"
+  validation_retry_hallucination_detection: "two different non-null values across attempts = absent from source"
+  validation_retry_degradation: "route to human review queue after budget exhausted"
+  self_review_contamination: "guide/ultimate-guide.md:4505"
+  self_review_bias: "15-30% self-preference bias; use independent review instance"
+  inline_reasoning_triage: "reasoning field in output schema surfaces evidence chain; vague reasoning = escalation signal"
+  # Structured Outputs & Schema Design (ultimate-guide.md 2.11)
+  structured_outputs_schema_design: "guide/ultimate-guide.md:4591"
+  confidence_calibration: "guide/ultimate-guide.md:4595"
+  confidence_calibration_method: "bucket analysis on 200+ labeled examples per field; accuracy vs confidence plot"
+  confidence_per_field_thresholds: "vendor 0.70, date 0.80, financial amount 0.95"
+  confidence_platt_scaling: "corrects systematic overconfidence/underconfidence post-hoc"
+  # Production Reliability Patterns (new file)
+  production_reliability_guide: "guide/workflows/production-reliability.md"
+  production_reliability_description: "Escalation design, circuit breakers, structured error propagation, partial results with coverage annotations, human handoff, source conflict resolution."
+  escalation_canonical_triggers: "3 triggers: explicit_request | policy_gap | inability_to_progress"
+  escalation_frustration_vs_explicit: "frustration = try harder; explicit request = handoff immediately (opposite responses)"
+  escalation_rule_based_routing: "guide/workflows/production-reliability.md:138"
+  circuit_breaker_pattern: "guide/workflows/production-reliability.md:158"
+  circuit_breaker_states: "CLOSED (normal) | OPEN (failing) | HALF_OPEN (testing recovery)"
+  circuit_breaker_per_document: "per-document isolation: one document failure does not abort the batch"
+  structured_agent_error: "guide/workflows/production-reliability.md:269"
+  structured_agent_error_fields: "error_category | is_retryable | failure_type | attempted_query | partial_results | alternative_approach"
+  coverage_annotations: "well-supported | partially-supported | gap; surface in output to consumers"
+  structured_human_handoff: "guide/workflows/production-reliability.md:397"
+  handoff_payload_key_field: "recommended_next_action is the highest-value field for human agent efficiency"
+  source_conflict_resolution: "guide/workflows/production-reliability.md:472"
+  source_conflict_temporal_vs_factual: "temporal (one source is newer) vs factual (same period, different facts) require different resolution strategies"
+  source_publication_date: "mandatory field; without it temporal disambiguation is impossible"
+  # Advanced Orchestration Patterns (agent-teams.md)
+  agent_teams_advanced_orchestration: "guide/workflows/agent-teams.md:1506"
+  hub_and_spoke_coordinator: "guide/workflows/agent-teams.md:1512"
+  hub_and_spoke_rule: "coordinator decomposes/dispatches/aggregates; never does domain work itself"
+  programmatic_prerequisites: "guide/workflows/agent-teams.md:1587"
+  programmatic_prerequisites_patterns: "state-flag gate | phase-based dispatch with PipelinePhase enum"
+  dynamic_subagent_selection: "guide/workflows/agent-teams.md:1677"
+  research_space_partitioning: "guide/workflows/agent-teams.md:1717"
+  research_partitioning_rule: "explicit exclusion lists prevent topic overlap between parallel researchers"
+  crash_recovery_manifest: "guide/workflows/agent-teams.md:1764"
+  crash_recovery_rule: "checkpoint at phase boundaries, not task completion; RecoverableOrchestrator skips completed items on restart"
+  iterative_refinement_stopping: "guide/workflows/agent-teams.md:1843"
+  iterative_refinement_criteria: "numeric target_quality threshold + max_iterations hard budget; coordinator drives, subagent stays stateless"
+  narrow_task_decomposition: "guide/workflows/agent-teams.md:1903"
+  spec_test: "Specific + Programmatically Evaluable + Explicit scope + Constrained (four criteria for decomposable subtasks)"
+  # Advanced MCP Tool Design (mcp-servers-ecosystem.md)
+  advanced_mcp_tool_design: "guide/ecosystem/mcp-servers-ecosystem.md:1367"
+  mcp_isretryable: "guide/ecosystem/mcp-servers-ecosystem.md:1373"
+  mcp_isretryable_note: "application-level convention via structuredContent, not native MCP spec field"
+  mcp_iserror_semantics: "guide/ecosystem/mcp-servers-ecosystem.md:1414"
+  mcp_iserror_false_empty: "isError:false + empty content = success with zero results (not an error)"
+  mcp_iserror_true: "isError:true = operation failed to execute"
+  mcp_resources_vs_tools: "guide/ecosystem/mcp-servers-ecosystem.md:1457"
+  mcp_resources_definition: "application-controlled, read-only, no parameters, browsable catalog"
+  mcp_tools_definition: "model-controlled, parameterized operations, side effects allowed"
+  mcp_resourcelink_bridge: "tool returning reference to resource instead of inline content"
+  mcp_tool_naming_conflicts: "guide/ecosystem/mcp-servers-ecosystem.md:1542"
+  mcp_tool_naming_rule: "avoid generic verbs (run, process, execute) that appear in system prompt; use domain-prefixed compound names"
+  mcp_task_scoped_profiles: "guide/ecosystem/mcp-servers-ecosystem.md:1566"
+  mcp_scoped_profiles_pattern: "exploration (read-only) | analysis | execution (write-capable); restrict tools to current phase"
 
 # ════════════════════════════════════════════════════════════════
 # DECISION TREE (most important - en premier)
@@ -1470,6 +1671,15 @@ mcp:
     date: "2026-01-20"
     summary: "-55% tool calls, -97% tokens vs grep (Excalidraw 155k TS)"
     caveat: "Benchmark by tool maintainer, single-project validation"
+  # Semble — Ollama-free alternative to grepai (Added 2026-06-10)
+  semble_upstream: "https://github.com/MinishLab/semble"
+  semble_guide: "guide/ecosystem/mcp-servers-ecosystem.md"
+  semble_evaluation: "docs/resource-evaluations/semble-code-search.md"
+  semble_score: "3/5"
+  semble_purpose: "Semantic search across code + docs + config, CPU-only (Model2Vec + BM25 + RRF), native MCP server, no Ollama required"
+  semble_vs_grepai: "Semble: no external service, code+docs+config scope. Grepai: Ollama dep, code-only, adds call graph analysis."
+  semble_note: "Builds and caches a local index on first run. Community claim of index-free is incorrect."
+  semble_install: "pip install semble && semble mcp"
   serena_symbols: "Symbol-aware + session memory (~100ms)"
   astgrep_structural: "AST patterns for large refactoring (~200ms)"
   search_combined_workflow: "guide/workflows/search-tools-mastery.md:205"
@@ -1484,7 +1694,7 @@ mcp:
 # ════════════════════════════════════════════════════════════════
 architecture:
   master_loop: "while(tool_call) - no DAG, no classifier, no RAG"
-  core_tools: "Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite"
+  core_tools: "8 daily-use tools: Bash, Read, Edit, Write, Grep, Glob, Agent, TodoWrite — ~40 built-in total: guide/core/tools-reference.md"
   context_budget: "~200K tokens, auto-compact at 75-92%"
   subagents: "Task tool spawns isolated agents (depth=1 max)"
   teammatetool: "Experimental multi-agent coordination (v3294)"
@@ -1501,7 +1711,7 @@ cost:
   sonnet: "most development ($$)"
   opus: "architecture, complex bugs ($$$)"
   opusplan: "plan=opus + execute=sonnet ($$)"
-  ultraplan: "cloud planning (multi-agent Opus 4.6) + browser review + web or terminal execution (v2.1.91+)"
+  ultraplan: "cloud planning (multi-agent Opus 4.8) + browser review + web or terminal execution (v2.1.91+)"
   tip: "--add-dir grants tool access to additional directories (permissions, not context loading)"
   rtk: "Command output filtering (72.6% avg reduction) - rtk git log/status/diff"
 
@@ -1584,6 +1794,25 @@ agent_frontmatter_memory_scopes:
   local: ".claude/memory/<agent-name>.local.md — gitignored"
 agent_frontmatter_guide_line: 5639  # Official fields table in ultimate-guide.md
 
+# Skill frontmatter — all fields (agentskills.io spec + Claude Code extensions)
+# Note: .claude/commands/ was merged into .claude/skills/ in CC 2.1.3 — use disable-model-invocation instead
+skill_frontmatter_fields:
+  # agentskills.io spec fields
+  name: "lowercase, 1-64 chars, hyphens only, must match directory name"
+  description: "when to use this skill (max 1024 chars) — also controls auto-activation trigger"
+  allowed-tools: "space-delimited pre-approved tools; supports wildcard scoping: Bash(npm run *)"
+  license: "license name or reference to bundled file"
+  compatibility: "environment requirements (max 500 chars)"
+  metadata: "arbitrary key-value pairs (author, version, etc.)"
+  # Claude Code extension fields
+  effort: "low|medium|high — overrides session effort level while this skill runs (v2.1.80+)"
+  model: "haiku|sonnet|opus|full-model-id — overrides session model while this skill runs"
+  argument-hint: "placeholder shown in slash menu when skill accepts $ARGUMENTS"
+  disable-model-invocation: "true = user-invocable only (replaces .claude/commands/ pattern)"
+  context: "fork = run skill in isolated subagent; fork ignored when called via Skill tool"
+  hooks: "lifecycle hooks active during this skill's session (same format as settings.json hooks)"
+skill_frontmatter_guide_line: 7840  # Frontmatter table in §5.2
+
 # ════════════════════════════════════════════════════════════════
 # HOOK EVENTS - see deep_dive.hooks
 # ════════════════════════════════════════════════════════════════
@@ -1591,13 +1820,14 @@ hook_events:
   # Lifecycle
   SessionStart: "session opened"
   SessionEnd: "session closed"
-  Setup: "initialization phase"
+  Setup: "only fires with --init-only, --init, or --maintenance in -p mode (not on normal startup)"
   # Agent actions
   Stop: "agent stopped naturally"
   StopFailure: "agent stopped with error"
   PreToolUse: "before tool call (exit 2 to block, return JSON to approve/modify)"
   PostToolUse: "after tool completes"
   PostToolUseFailure: "after tool fails"
+  PostToolBatch: "after a full batch of parallel tool calls resolves, before next model call (can block)"
   # Permissions
   PermissionDenied: "permission refused"
   PermissionRequest: "permission being requested (can return decision)"
@@ -1620,19 +1850,21 @@ hook_events:
   WorktreeRemove: "git worktree removed"
   # User interaction
   UserPromptSubmit: "before prompt sent to model (can inject additionalContext)"
+  UserPromptExpansion: "slash command expands into a prompt, before it reaches Claude (can block)"
   Notification: "UI notification triggered"
+  MessageDisplay: "while assistant text is displayed on screen (display-only, cannot block; hookSpecificOutput.displayContent replaces rendered text)"
   Elicitation: "model requesting additional info"
   ElicitationResult: "user responded to elicitation"
-  # Total: 27 events (updated 2026-04-02, source: source code analysis)
+  # Total: 30 events (updated 2026-06-03, source: official hooks reference)
 
 # Hook Execution Model (v2.1.0+)
-hooks_execution_model: 7969  # Section in ultimate-guide.md
-hooks_session_scoped: 9507   # Session-scoped hooks (ephemeral, no settings.json, skills use this)
-hooks_async_support: "v2.1.0+ - add 'async: true' for non-blocking execution"
+hooks_execution_model: 10264  # Section in ultimate-guide.md
+hooks_session_scoped: 10428   # Session-scoped hooks (ephemeral, no settings.json, skills use this)
+hooks_async_support: "v2.1.0+ - add 'async: true' for non-blocking execution; 'asyncRewake: true' for background with exit-2 wakeup"
 hooks_async_use_cases: "logging, notifications, formatting, metrics (no feedback needed)"
 hooks_sync_use_cases: "validation, type checking, security (feedback required)"
-hooks_decision_matrix: 6091  # Decision matrix table
-hooks_async_limitations: "no exit code feedback, no additionalContext, no blocking"
+hooks_decision_matrix: 10309  # Decision matrix table
+hooks_async_limitations: "no exit code feedback for blocking (exit 2 ignored), no real-time systemMessage, no guaranteed execution order. Note: additionalContext IS delivered on the next conversation turn after the background process exits."
 hooks_async_bug_fix: "v2.1.23 - fixed cancellation in headless streaming"
 
 # ════════════════════════════════════════════════════════════════
@@ -1794,7 +2026,7 @@ ecosystem:
       - "Cross-links modified → Update all 4 repos"
     history:
       - date: "2026-01-20"
-        event: "Code Landing sync v3.40.0, 66 templates, cross-links"
+        event: "Code Landing sync v3.41.1, 66 templates, cross-links"
         commit: "5b5ce62"
       - date: "2026-01-20"
         event: "Cowork Landing fix (paths, README, UI badges)"
@@ -1806,7 +2038,7 @@ ecosystem:
 onboarding_matrix_meta:
   version: "2.1.0"
   last_updated: "2026-03-09"
-  aligned_with_guide: "3.40.0"
+  aligned_with_guide: "3.41.1"
   changelog:
     - version: "2.1.0"
       date: "2026-03-09"
@@ -1837,7 +2069,7 @@ onboarding_matrix:
       core: [rules, sandbox_native_guide, commands]
       time_budget: "5 min"
       topics_max: 3
-      note: "SECURITY FIRST - sandbox before commands (v3.40.0 critical fix)"
+      note: "SECURITY FIRST - sandbox before commands (v3.41.1 critical fix)"
 
     beginner_15min:
       core: [rules, sandbox_native_guide, workflow, essential_commands]
@@ -1926,7 +2158,7 @@ onboarding_matrix:
         - default: agent_validation_checklist
       time_budget: "60 min"
       topics_max: 6
-      note: "Dual-instance pattern for quality workflows (v3.40.0)"
+      note: "Dual-instance pattern for quality workflows (v3.41.1)"
 
   learn_security:
     intermediate_30min:
@@ -1937,7 +2169,7 @@ onboarding_matrix:
         - default: permission_modes
       time_budget: "30 min"
       topics_max: 4
-      note: "NEW goal (v3.40.0) - Security-focused learning path"
+      note: "NEW goal (v3.41.1) - Security-focused learning path"
 
     power_60min:
       core: [sandbox_native_guide, mcp_secrets_management, security_hardening]
@@ -1962,7 +2194,7 @@ onboarding_matrix:
       core: [rules, sandbox_native_guide, workflow, essential_commands, context_management, plan_mode]
       time_budget: "60 min"
       topics_max: 6
-      note: "Security foundation + core workflow (v3.40.0 sandbox added)"
+      note: "Security foundation + core workflow (v3.41.1 sandbox added)"
 
     intermediate_120min:
       core: [plan_mode, agents, skills, config_hierarchy, git_mcp_guide, hooks, mcp_servers]

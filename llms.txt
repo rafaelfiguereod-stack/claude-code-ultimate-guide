@@ -6,12 +6,12 @@
 
 - Title: Claude Code Ultimate Guide
 - Author: Florian Bruniaux (Founding Engineer @ Méthode Aristote)
-- Version: 3.41.0
-- Last Updated: May 18, 2026
+- Version: 3.41.1
+- Last Updated: May 27, 2026
 - License: CC BY-SA 4.0 (free, open source)
-- Lines of Documentation: 25,368
-- Production Templates: 186
-- Quiz Questions: 271
+- Lines of Documentation: 26,058
+- Production Templates: 314
+- Quiz Questions: 334
 
 ## What This Guide Covers
 
@@ -29,18 +29,18 @@
 ## Key Resources
 
 ### For Quick Start
-- Cheatsheet (2 min): https://cc.bruniaux.com/cheatsheet.html
+- Cheatsheet (2 min): https://cc.bruniaux.com/cheatsheet/
 - 5 Golden Rules: Always review diffs, /compact at 70%, be specific (WHAT+WHERE+HOW+VERIFY), Plan Mode first, create CLAUDE.md
 
 ### For Learning
 - Full Guide (~10h): https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md
-- Interactive Quiz (271 questions): https://cc.bruniaux.com/quiz.html
+- Interactive Quiz (334 questions): https://cc.bruniaux.com/quiz/
 
-- Whitepapers (FR + EN, 9 titles): https://www.florian.bruniaux.com/guides
+- Whitepapers (FR + EN, 9 titles): https://cc.bruniaux.com/whitepapers/
 - Landing site: https://cc.bruniaux.com
 
 ### For Templates
-- 186 Production Templates: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/tree/main/examples
+- 314 Production Templates: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/tree/main/examples
 - Agents: backend-architect, security-guardian, code-reviewer, debugger, devops-sre, adr-writer
 - Commands: /pr, /commit, /release-notes, /diagnose, /generate-tests, /optimize, /git-worktree
 - Hooks: dangerous-actions-blocker, prompt-injection-detector, secrets-scanner (bash + PowerShell)

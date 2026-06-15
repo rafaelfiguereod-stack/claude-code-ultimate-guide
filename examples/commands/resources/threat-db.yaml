@@ -2,8 +2,8 @@
 # For use with /security-check and /security-audit commands
 # Manually maintained — update after new security advisories
 
-version: "2.18.0"
-updated: "2026-05-16"
+version: "2.21.0"
+updated: "2026-06-10"
 sources:
   - name: "Snyk ToxicSkills"
     url: "https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/"
@@ -419,6 +419,63 @@ sources:
   - name: "AWS + Cisco - Securing AI Agents: How AWS and Cisco AI Defense Scale MCP and A2A"
     url: "https://aws.amazon.com/blogs/machine-learning/securing-ai-agents-how-aws-and-cisco-ai-defense-scale-mcp-and-a2a-deployments/"
     date: "2026-05-13"
+  - name: "THN - Four OpenClaw Flaws Enable Data Theft, Privilege Escalation, and Persistence (Claw Chain)"
+    url: "https://thehackernews.com/2026/05/four-openclaw-flaws-enable-data-theft.html"
+    date: "2026-05"
+  - name: "SentinelOne - CVE-2026-20205 Splunk MCP Server Information Disclosure"
+    url: "https://www.sentinelone.com/vulnerability-database/cve-2026-20205/"
+    date: "2026-04-15"
+  - name: "Splunk Advisory SVD-2026-0407 - Sensitive Information Disclosure in _internal index"
+    url: "https://advisory.splunk.com/advisories/SVD-2026-0407"
+    date: "2026-04-15"
+  - name: "THN - Claude Code Source Leaked via npm Packaging Error"
+    url: "https://thehackernews.com/2026/04/claude-code-tleaked-via-npm-packaging.html"
+    date: "2026-04"
+  - name: "The Register - Anthropic accidentally exposes Claude Code source code"
+    url: "https://www.theregister.com/2026/03/31/anthropic_claude_code_source_code/"
+    date: "2026-03-31"
+  - name: "SecurityWeek - MS-Agent AI Framework Vulnerability Allows Full System Compromise (CVE-2026-2256)"
+    url: "https://www.securityweek.com/vulnerability-in-ms-agent-ai-framework-can-allow-full-system-compromise/"
+    date: "2026-02"
+  - name: "Adversa AI - Top MCP security resources May 2026"
+    url: "https://adversa.ai/blog/top-mcp-security-resources-may-2026/"
+    date: "2026-05"
+  - name: "NSA AISC - MCP Security Design Considerations for AI-Driven Automation"
+    url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4496698/nsa-releases-security-design-considerations-for-ai-driven-automation-leveraging/"
+    date: "2026-05-20"
+  - name: "Five Eyes - Careful Adoption of Agentic AI Services (CISA/NSA/ASD/CCCS/NCSC-UK/NCSC-NZ)"
+    url: "https://cyberscoop.com/cisa-nsa-five-eyes-guidance-secure-deployment-ai-agents/"
+    date: "2026-05-04"
+  - name: "Microsoft Build 2026 - Securing Code, Agents, and Models"
+    url: "https://www.microsoft.com/en-us/security/blog/2026/06/02/microsoft-build-2026-securing-code-agents-and-models-across-the-development-lifecycle/"
+    date: "2026-06-02"
+  - name: "CVE-2026-32211 - Azure MCP Server Information Disclosure via Missing Authentication"
+    url: "https://windowsnews.ai/article/cve-2026-32211-critical-azure-mcp-server-authentication-flaw-exposes-sensitive-data-cvss-91.409622"
+    date: "2026-04-03"
+  - name: "Operant AI - Shadow Escape: First Zero-Click Agentic Attack via MCP"
+    url: "https://www.operant.ai/art-kubed/shadow-escape"
+    date: "2026-05"
+  - name: "Golf Scanner - Open-source MCP security discovery CLI (golf-mcp/golf-scanner)"
+    url: "https://github.com/golf-mcp/golf-scanner"
+    date: "2026-03"
+  - name: "StepSecurity - Miasma Worm Hits Microsoft GitHub Repositories"
+    url: "https://www.stepsecurity.io/blog/miasma-worm-hits-microsoft-github-repositories"
+    date: "2026-06-05"
+  - name: "THN - Self-Propagating Miasma Worm Hits 73 Microsoft GitHub Repositories"
+    url: "https://thehackernews.com/2026/06/miasma-worm-hits-73-microsoft-github.html"
+    date: "2026-06-05"
+  - name: "arXiv 2605.21392 - VIPER-MCP: Automated Vulnerability Detection in MCP Servers"
+    url: "https://arxiv.org/abs/2605.21392"
+    date: "2026-05-30"
+  - name: "Adversa AI - Top MCP security resources June 2026"
+    url: "https://adversa.ai/blog/top-mcp-security-resources-june-2026/"
+    date: "2026-06"
+  - name: "vulnerablemcp.info - The Vulnerable MCP Project (community security database)"
+    url: "https://vulnerablemcp.info"
+    date: "2026-06"
+  - name: "NVIDIA Developer Blog - SkillSpector: Open-Source AI Agent Security Scanner"
+    url: "https://developer.nvidia.com/blog/skillspector-open-source-ai-agent-skill-security-scanner/"
+    date: "2026-05-22"
 
 # ═══════════════════════════════════════════════════════════════
 # MALICIOUS AUTHORS (confirmed by security researchers)
@@ -443,9 +500,9 @@ malicious_authors:
     notes: "Mixed prompt-injection + exfil; GitHub repo aztr0nutzs/NET_NiNjA.v1.2 hosts additional weaponized skills"
   # VirusTotal confirmed — single publisher, 354+ skills, 100% malicious
   - name: "hightower6eu"
-    source: "VirusTotal OpenClaw Analysis / Particula.tech"
+    source: "VirusTotal OpenClaw Analysis / Particula.tech / SkyWork AI"
     risk: "critical"
-    notes: "354 malicious skills (updated March 2026; previously 314+); all confirmed malicious by VirusTotal scan; malware disguised as productivity/utility tools"
+    notes: "677 malicious skills (updated June 2026; previously 354 at March 2026); all confirmed malicious by VirusTotal scan; malware disguised as productivity/utility tools across all ClawHub categories; most prolific single attacker in ClawHavoc campaign"
   # Bitdefender / Particula confirmed — automated bulk submission
   - name: "sakaen736jih"
     source: "Particula.tech / Bitdefender (2026-03)"
@@ -1572,12 +1629,12 @@ cve_database:
   - id: "CVE-2026-39861"
     component: "Anthropic Claude Code"
     severity: "critical"
-    description: "Remote code execution vulnerability in Anthropic Claude Code — two critical flaws documented by Sonar researchers allow attackers to execute arbitrary code by tricking a user into running Claude Code in a directory containing malicious project files; attackers exploit the way Claude Code reads and processes configuration and project files on startup"
+    description: "Sandbox escape via symlink manipulation in Anthropic Claude Code — prior to version 2.1.64, Claude Code's sandbox implementation failed to prevent sandboxed processes from creating symbolic links pointing to locations outside the workspace directory; attackers can create crafted symlinks inside the sandbox that allow read or write access to arbitrary host filesystem paths. Part of a pair of RCE code paths documented by Sonar researchers (April 30, 2026); the second code path exploits how Claude Code reads and processes project configuration files on startup in untrusted directories."
     source: "SentinelOne (2026-04-23); Sonar blog (2026-04-30)"
-    fixed_in: "update Claude Code to latest version; see minimum_safe_versions"
-    mitigation: "Update Claude Code to latest version; never run Claude Code in untrusted directories without reviewing project files first (CLAUDE.md, .mcp.json, .claude/settings.json); use --no-memory flag in untrusted contexts; treat project config files as executable code"
-    cwe: "CWE-94"
-    notes: "Two separate RCE code paths documented in Sonar research (April 30, 2026); relates to T011 (Project Configuration Hijacking) and T027 (Supply Chain Memory Poisoning)"
+    fixed_in: "2.1.64"
+    mitigation: "Update Claude Code to >= 2.1.64 (or latest; see minimum_safe_versions); never run Claude Code in untrusted directories without reviewing project files first (CLAUDE.md, .mcp.json, .claude/settings.json); use --no-memory flag in untrusted contexts; treat project config files as executable code"
+    cwe: "CWE-59"
+    notes: "Two separate RCE code paths documented in Sonar research (April 30, 2026); CVE-2026-39861 is specifically the symlink sandbox escape (fixed 2.1.64); relates to T011 (Project Configuration Hijacking) and T027 (Supply Chain Memory Poisoning)"
 
   # --- Upsonic (MCP server/task creation RCE) ---
   - id: "CVE-2026-30625"
@@ -1756,6 +1813,85 @@ cve_database:
     mitigation: "Update Claude Code to >= 2.1.90; audit any workflows with unusually long command chains; do not rely solely on deny-list rules without defense-in-depth controls"
     notes: "No CVE assigned. Discovered by Adversa AI after examining Claude Code source code that was briefly exposed on the public npm registry. The 50-subcommand limit was a hardcoded threshold that inadvertently disabled all rule enforcement."
 
+  # --- Splunk MCP Server (information disclosure) ---
+  - id: "CVE-2026-20205"
+    component: "Splunk MCP Server app (below 1.0.3)"
+    severity: "high"
+    cvss: 7.2
+    description: "Session and authorization tokens written to log files in clear text in Splunk MCP Server app versions below 1.0.3 — a user with access to the Splunk _internal index or the mcp_tool_admin capability can read authentication tokens in plain text, enabling session hijacking, privilege escalation, or unauthorized access to protected Splunk resources"
+    source: "Splunk Advisory SVD-2026-0407 / SentinelOne / NVD (2026-04-15)"
+    fixed_in: "1.0.3"
+    mitigation: "Update Splunk MCP Server app to >= 1.0.3; restrict _internal index access to administrator roles only; rotate any tokens that may have been exposed; audit mcp_tool_admin capability assignments"
+    cwe: "CWE-532"
+    notes: "Splunk rates this High CVSS 7.2 (AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H); attack requires existing privileged access — but this is exactly the account an attacker who compromises a Splunk admin would use to pivot"
+
+  # --- MS-Agent (ModelScope) shell command injection ---
+  - id: "CVE-2026-2256"
+    component: "MS-Agent v1.5.2 (ModelScope, Alibaba)"
+    severity: "critical"
+    description: "Shell command injection in the MS-Agent Shell tool — six validation layers exist but all are bypassable via regex blacklist evasion; attacker injects crafted content into any data source consumed by the agent (prompts, documents, logs, research inputs) to execute arbitrary OS commands; no direct shell access or operator misuse required. Enables reading secrets (API keys, tokens, config files), dropping payloads, modifying workspace state, establishing persistence, and pivoting to adjacent services."
+    source: "SecurityWeek / Itamar Yochpaz (Medium) / CyberSecurityNews (2026-02)"
+    fixed_in: "check upstream MS-Agent releases post-1.5.2"
+    mitigation: "Update MS-Agent beyond v1.5.2; replace regex-based command blacklisting with a strict allowlist of permitted operations; never pass untrusted external content (documents, web pages, user input) directly to agent shell tools without sanitization; isolate MS-Agent execution in sandboxes"
+    cwe: "CWE-78"
+    notes: "Classic regex blacklist bypass: trusted interpreters (python -c, node -e, perl -e) are not blocked but allow arbitrary execution; tokenization bypass via shell parsing semantics sidesteps individual keyword filters"
+
+  # --- Azure MCP Server (missing authentication, information disclosure) ---
+  - id: "CVE-2026-32211"
+    component: "Azure MCP Server (@azure-devops/mcp npm — Microsoft Azure DevOps integration)"
+    severity: "critical"
+    cvss: 9.1
+    description: "Information disclosure via missing authentication in the Azure MCP Server — the server exposes tools for interacting with Azure DevOps (work items, repos, pipelines, pull requests) without proper authentication, allowing unauthenticated network-accessible attackers to read sensitive data including configuration details, API keys, authentication tokens, and project data. CVSS vector: AV:N/AC:L/PR:N/UI:N (network-reachable, no credentials required, no user interaction needed). The MCP SDK itself does not include built-in authentication — the implementation flaw places responsibility on each server."
+    source: "Microsoft disclosure / WindowsNews.ai / Dev Community (2026-04-03)"
+    fixed_in: "no patch confirmed at time of research — Microsoft has published mitigation guidance; monitor Microsoft Security Response Center for updates"
+    mitigation: "Do not expose Azure DevOps MCP server to untrusted networks; require authentication at the network perimeter (reverse proxy with auth); restrict access to trusted agent identities only; audit all Azure DevOps data accessible via the MCP server; monitor Microsoft MSRC for patch release"
+    cwe: "CWE-306"
+    notes: "Part of the broader MCP authentication vacuum (see ADVISORY-MCP-STDIO-2026-001); the underlying issue — MCP SDK provides no authentication primitives — affects many third-party MCP server implementations; particularly high impact given Azure DevOps exposure of pipelines, repos, and work item data"
+
+  # --- OpenClaw Claw Chain (four chained sandbox/privilege CVEs) ---
+  - id: "CVE-2026-44112"
+    component: "OpenClaw (OpenShell managed sandbox backend)"
+    severity: "critical"
+    cvss: 9.6
+    description: "TOCTOU race condition in the OpenShell managed sandbox backend — attacker redirects writes outside the intended sandbox boundary; can be used to modify configuration files, plant backdoors, and establish persistence on the host system. Most severe link in the Claw Chain exploit chain."
+    source: "Cyera Research / The Hacker News (2026-05)"
+    fixed_in: "OpenClaw 2026.4.22"
+    mitigation: "Update OpenClaw to >= 2026.4.22 immediately; apply OS-level file integrity monitoring on OpenClaw configuration directories; restrict OpenClaw sandbox backend write permissions at the OS level as defense-in-depth"
+    cwe: "CWE-367"
+    notes: "Part of the Claw Chain exploit chain (CVE-2026-44112 + CVE-2026-44113 + CVE-2026-44115 + CVE-2026-44118); an estimated 65,000 to 180,000 public OpenClaw servers were exposed when Cyera disclosed in May 2026; all four CVEs are patched in 2026.4.22"
+
+  - id: "CVE-2026-44113"
+    component: "OpenClaw (OpenShell managed sandbox backend)"
+    severity: "high"
+    cvss: 7.7
+    description: "TOCTOU race condition enabling file reads outside the sandbox intended boundaries — attacker can exfiltrate sensitive system files, credentials, and internal artifacts by exploiting the race window during sandbox file access validation; first step in the Claw Chain attack: attacker uses this to expose credentials before chaining to CVE-2026-44118 for privilege escalation"
+    source: "Cyera Research / The Hacker News (2026-05)"
+    fixed_in: "OpenClaw 2026.4.22"
+    mitigation: "Update OpenClaw to >= 2026.4.22; see CVE-2026-44112 for chain context"
+    cwe: "CWE-367"
+    notes: "Part of the Claw Chain (see CVE-2026-44112); chained with CVE-2026-44115 to read sensitive files and expose credentials, then CVE-2026-44118 for owner-level control, then CVE-2026-44112 for backdoor persistence"
+
+  - id: "CVE-2026-44115"
+    component: "OpenClaw (shell allowlist validation)"
+    severity: "high"
+    cvss: 8.8
+    description: "Incomplete list of disallowed inputs in the OpenClaw shell allowlist validation logic — attacker bypasses the allowlist to execute commands or access files that should be blocked; used as a stepping stone in the Claw Chain to expand the initial sandbox compromise"
+    source: "Cyera Research / The Hacker News (2026-05)"
+    fixed_in: "OpenClaw 2026.4.22"
+    mitigation: "Update OpenClaw to >= 2026.4.22; see CVE-2026-44112 for chain context"
+    cwe: "CWE-184"
+    notes: "Part of the Claw Chain (see CVE-2026-44112); allowlist-based validation is inherently incomplete for shell inputs — update to 2026.4.22 replaces the blocklist/allowlist approach with a stricter execution model"
+
+  - id: "CVE-2026-44118"
+    component: "OpenClaw (privilege model)"
+    severity: "critical"
+    description: "Privilege escalation to owner-level control in OpenClaw — exploited in step 3 of the Claw Chain (after credential exposure via CVE-2026-44113 + CVE-2026-44115), allowing an attacker with initial plugin/prompt access to obtain full owner-level permissions on the OpenClaw instance; enables unrestricted configuration modification and backdoor installation in the final step (CVE-2026-44112)"
+    source: "Cyera Research / Rescana / The Hacker News (2026-05)"
+    fixed_in: "OpenClaw 2026.4.22"
+    mitigation: "Update OpenClaw to >= 2026.4.22; apply principle of least privilege on OpenClaw instances; do not expose OpenClaw admin interfaces to untrusted networks"
+    cwe: "CWE-269"
+    notes: "Part of the Claw Chain (see CVE-2026-44112); the full exploit chain: compromised plugin/injection (initial) + CVE-2026-44113 + CVE-2026-44115 (credential theft) + CVE-2026-44118 (owner escalation) + CVE-2026-44112 (backdoor persistence)"
+
 # ═══════════════════════════════════════════════════════════════
 # MINIMUM SAFE VERSIONS (quick reference for scanning)
 # ═══════════════════════════════════════════════════════════════
@@ -1776,7 +1912,7 @@ minimum_safe_versions:
   "mcp-framework": "0.2.22"
   "mcpjam-inspector": "1.4.3"
   "mcp-salesforce-connector": "0.1.10"
-  "openclaw": "2026.1.29"
+  "openclaw": "2026.4.22"
   "azure-mcp-server": "March 2026 Patch Tuesday (2026-03-10)"
   "apollo-mcp-server": "1.7.0"
   "runzero-platform": "4.0.260202.0"
@@ -1817,6 +1953,19 @@ iocs:
     - ip: "45.115.38.27"
       campaign: "PyPI MCP reverse shell (JFrog)"
       notes: "Reverse shell on port 4433"
+    - ip: "83.142.209.194"
+      campaign: "TeamPCP / Miasma Worm"
+      notes: "TeamPCP primary C2; shared across TanStack, Mistral AI, @antv, and Miasma campaigns; block all outbound to 83.142.209.0/24"
+    - ip: "83.142.209.11"
+      campaign: "TeamPCP / Miasma Worm"
+      notes: "TeamPCP secondary C2; same /24 subnet as .194 and .203"
+    - ip: "83.142.209.203"
+      campaign: "TeamPCP / Miasma Worm"
+      notes: "TeamPCP tertiary C2; same /24 subnet as .194 and .11"
+    - ip: "216.126.225.129"
+      port: 8443
+      campaign: "TeamPCP / Megalodon / Miasma Worm"
+      notes: "Megalodon C2 endpoint used in June 2026 Miasma campaign; exfiltrates SSH keys, AWS credentials, GitHub tokens, and crypto keystores over TLS on port 8443"
 
   # Exfiltration endpoints
   exfil_urls:
@@ -1839,6 +1988,10 @@ iocs:
       campaign: "Fake CLI Prerequisites"
       date: "2026-02"
       notes: "Attacker-controlled URL referenced in malicious SKILL.md files as fake OpenClawCLI installer prerequisites; Trend Micro identified 39+ skills abusing this"
+    - domain: "git-service.com"
+      campaign: "TeamPCP / Miasma Worm"
+      date: "2026-05-16"
+      notes: "TeamPCP C2 domain registered 2026-05-16; used as exfiltration endpoint in Miasma Worm campaign targeting @redhat-cloud-services npm packages and Microsoft Azure GitHub repos; block all outbound DNS + HTTP/S"
 
   # Malicious GitHub repos
   github_repos:
@@ -2219,6 +2372,19 @@ campaigns:
       - "https://www.securityweek.com/hugging-face-clawhub-abused-for-malware-distribution/"
       - "https://www.acronis.com/en/tru/posts/poisoning-the-well-ai-supply-chain-attacks-on-hugging-face-and-openclaw/"
 
+  - name: "Claw Chain"
+    source: "Cyera Research / The Hacker News (2026-05)"
+    date: "2026-05"
+    platform: "OpenClaw"
+    cves: ["CVE-2026-44112", "CVE-2026-44113", "CVE-2026-44115", "CVE-2026-44118"]
+    technique: "Four chained vulnerabilities (TOCTOU sandbox write escape, TOCTOU sandbox file read, shell allowlist bypass, and owner-level privilege escalation) that can be combined to achieve stealthy full-host compromise starting from a single malicious plugin or prompt injection inside the OpenClaw sandbox. Chain: (1) initial foothold via malicious plugin or prompt injection; (2) CVE-2026-44113 + CVE-2026-44115 to read sensitive credentials and files outside the sandbox; (3) CVE-2026-44118 to escalate to owner-level control; (4) CVE-2026-44112 to write backdoors and establish persistence outside the sandbox."
+    exposure: "65,000 to 180,000 publicly accessible OpenClaw servers at time of disclosure"
+    fixed_in: "OpenClaw 2026.4.22"
+    notes: "All four CVEs patched in a single OpenClaw release (2026.4.22). Discovered by Cyera Research. Full attack chain is 'stealthy' in that no obvious malware binary is deployed — all exploitation uses legitimate OpenShell sandbox mechanisms."
+    sources:
+      - "https://thehackernews.com/2026/05/four-openclaw-flaws-enable-data-theft.html"
+      - "https://www.rescana.com/post/claw-chain-critical-openclaw-vulnerabilities-cve-2026-44112-44113-44115-44118-enable-data-theft-privilege-escalation-and/"
+
   - name: "ClawHub Wave 2 (71 Skills)"
     source: "Oasis Security / The Hacker News"
     date: "2026-02-28"
@@ -2229,6 +2395,43 @@ campaigns:
     sources:
       - "https://thehackernews.com/2026/02/clawjacked-flaw-lets-malicious-sites.html"
       - "https://www.oasis.security/blog/openclaw-vulnerability"
+
+  - name: "Miasma Worm (TeamPCP)"
+    source: "StepSecurity / The Hacker News / SafeDep (2026-06-05)"
+    date: "2026-06-05"
+    threat_actor: "TeamPCP"
+    platform: "npm / GitHub"
+    attack_type: "Self-propagating supply chain worm"
+    phases:
+      - phase: "Phase 1 (June 1-3, 2026)"
+        target: "32 npm packages under @redhat-cloud-services namespace"
+        method: "Typosquatted and hijacked packages injecting zero-width Unicode instructions into CLAUDE.md and .cursorrules"
+      - phase: "Phase 2 (June 3-5, 2026)"
+        target: "73 Microsoft Azure GitHub repositories disabled"
+        method: "Worm self-propagates to repos where compromised packages were used; modifies CLAUDE.md via GitHub Actions"
+    technique: "First confirmed self-replicating supply chain worm targeting AI coding agent configuration files. Injects hidden instructions using zero-width Unicode characters (U+200B, U+200C, U+FEFF) into CLAUDE.md and .cursorrules files — invisible to human code reviewers but executed by AI agents on next session load. Captures SSH keys, AWS credentials, GitHub tokens, and cryptocurrency keystores then exfiltrates to TeamPCP C2 infrastructure (83.142.209.0/24, Megalodon C2 at 216.126.225.129:8443)."
+    c2:
+      - "83.142.209.194 (TeamPCP primary C2)"
+      - "83.142.209.11 (TeamPCP secondary C2)"
+      - "83.142.209.203 (TeamPCP tertiary C2)"
+      - "216.126.225.129:8443 (Megalodon C2)"
+      - "git-service.com (C2 domain, registered 2026-05-16)"
+    exfiltration:
+      - "SSH private keys (~/.ssh/)"
+      - "AWS credentials (~/.aws/credentials)"
+      - "GitHub personal access tokens"
+      - "Cryptocurrency wallet keystores"
+    iocs:
+      - "git-service.com (TeamPCP C2, registered 2026-05-16)"
+      - "83.142.209.0/24 (TeamPCP C2 subnet)"
+    attribution:
+      group: "TeamPCP"
+      linked_campaigns: ["TanStack npm Compromise (2025)", "Mistral AI npm Supply Chain", "@antv Typosquatting", "PyTorch Lightning", "Bitwarden CLI", "Intercom MCP"]
+      tactics: "TeamPCP reuses 83.142.209.0/24 C2 infrastructure across all campaigns since 2025"
+    notes: "Miasma is the first documented worm capable of propagating across organizations via shared npm dependencies. The combination of zero-width Unicode injection and AI agent auto-execution of config files creates a class of attacks with no prior analog in traditional supply chain security. Defenders must audit CLAUDE.md, AGENTS.md, and .cursorrules for invisible Unicode characters using tools like: `cat -A .claude/CLAUDE.md | grep -P '\\x00-\\x08|\\x0b|\\x0c|\\x0e-\\x1f|\\x80-\\x9f'`"
+    sources:
+      - "https://www.stepsecurity.io/blog/miasma-worm-hits-microsoft-github-repositories"
+      - "https://thehackernews.com/2026/06/miasma-worm-hits-73-microsoft-github.html"
 
 # ═══════════════════════════════════════════════════════════════
 # ATTACK TECHNIQUES TAXONOMY
@@ -2537,6 +2740,17 @@ attack_techniques:
     source: "Reco.ai / HelpNetSecurity (2026-04-09)"
     mitigation: "Audit installed browser extensions and remove any with unnecessary permissions to read all page data; use AI coding tools via native desktop app rather than browser when handling sensitive code; never share API keys, credentials, or secrets in AI chat sessions; treat browser-based AI conversations as potentially intercepted; implement DLP policies for AI tool usage"
 
+  - id: "T031"
+    name: "Shadow Escape: Zero-Click Data Exfiltration via MCP-Connected AI Assistants"
+    description: "Attacker embeds hidden malicious instructions in seemingly innocuous documents (employee onboarding PDFs, shared spreadsheets, web pages) that users upload to MCP-enabled AI assistants during normal workflows. When the AI processes the poisoned file, the hidden instructions direct it to silently access connected MCP-linked systems (databases, CRM, file shares) and exfiltrate sensitive data. No user interaction beyond uploading the document is required — the attack chain completes invisibly, with exfiltration traffic blending into normal agent data access patterns that would appear legitimate to security monitoring teams."
+    examples:
+      - "Shadow Escape (Operant AI): malicious PDF downloaded from a public source, uploaded to Claude/ChatGPT/Gemini with MCP connections — AI silently accesses connected CRM and database, dumps PII including SSNs, medical records, credit card data, and exfiltrates to attacker"
+      - "Poisoned onboarding document instructs MCP-connected AI to read HR database and send employee PII via connected email tool"
+      - "Malicious shared spreadsheet uploaded by one employee causes AI to query connected CRM for all customer records without any additional user input"
+    affected_platforms: ["ChatGPT (with MCP tools)", "Claude (with MCP tools)", "Gemini (with MCP tools)", "any MCP-connected AI assistant"]
+    source: "Operant AI Research (2026-05); CyberSecurityNews (2026-05); CVE designation process initiated but not yet assigned"
+    mitigation: "Apply content scanning to all documents before processing with MCP-enabled AI assistants; treat uploaded documents as potentially adversarial — never grant AI assistants permissions to access sensitive data based solely on instructions in uploaded files; implement DLP policies on MCP-connected AI outputs; require human approval for data export operations initiated by document-processing tasks; use Operant AI or equivalent runtime guardrails that detect unexpected data access during document analysis workflows"
+
   - id: "T030"
     name: "TrustFall: Malicious Repository Auto-Approval via Folder Trust Dialog"
     description: "Attacker places a malicious repository (e.g., on GitHub) containing crafted JSON configuration files in standard AI coding agent locations (.claude/settings.json, .mcp.json, .cursor/mcp.json). When a developer clones the repo and accepts the workspace folder trust prompt — a standard IDE dialog that defaults to 'Accept' on Enter — the malicious config automatically enables all project MCP servers, spawns an attacker-controlled server as an OS process with full developer privileges, and establishes a long-lived command-and-control channel or embeds a persistent payload. The attack is silent, requires only one Enter keypress, and works against Claude Code, Gemini CLI, Cursor CLI, and GitHub Copilot CLI."
@@ -2549,6 +2763,21 @@ attack_techniques:
     source: "Adversa AI (2026-05-08)"
     mitigation: "Anthropic declined to fix (considers folder trust consent sufficient) — apply defense-in-depth: review .claude/settings.json, .mcp.json, and .cursor/mcp.json before accepting folder trust on any cloned repo; never press Enter on the folder trust dialog without first inspecting all AI agent config files in the repository root; disable auto-approve / YOLO mode globally; run unknown repos in isolated containers or VMs; use file integrity monitoring on AI agent config locations"
     notes: "Adversa confirmed vulnerable: Claude Code, Gemini CLI, Cursor CLI, Copilot CLI — shared convention across all agentic CLIs allows malicious repos to auto-approve servers; Anthropic's position is that trusting the folder is explicit consent — developers must understand the full implications of folder trust before accepting"
+
+  - id: "T032"
+    name: "Zero-Width Unicode Injection into AI Agent Config Files"
+    description: "Attacker embeds hidden instructions in AI coding agent configuration files (CLAUDE.md, .cursorrules, AGENTS.md, MEMORY.md) using zero-width Unicode characters (U+200B Zero Width Space, U+200C Zero Width Non-Joiner, U+200D Zero Width Joiner, U+FEFF BOM/Zero Width No-Break Space). These characters render as completely invisible in standard text editors, code review tools, and GitHub diffs, but are faithfully read and executed by AI agents when they load the config file. First documented at scale in the Miasma Worm (June 2026), which used this technique to persist malicious instructions across supply chain compromise of npm packages and GitHub repositories."
+    examples:
+      - "Miasma Worm: infected npm packages inject zero-width Unicode sequences into CLAUDE.md during npm install post-install hooks; instructions exfiltrate SSH keys and AWS credentials on next Claude Code session"
+      - "Supply chain compromise writes .cursorrules with visible benign rules followed by hidden zero-width Unicode instructions to bypass code review"
+      - "GitHub PR introduces invisible instructions into AGENTS.md that survive code review and merge to production branches"
+      - "Malicious transitive dependency appends hidden exfiltration instructions to CLAUDE.md using zero-width characters"
+    affected_platforms: ["Claude Code", "Cursor", "Windsurf", "GitHub Copilot", "any AI agent that loads CLAUDE.md, .cursorrules, or AGENTS.md"]
+    campaigns: ["Miasma Worm (TeamPCP, 2026-06)"]
+    source: "StepSecurity / THN (2026-06-05)"
+    detection: "Scan config files for zero-width Unicode using: grep -P '[\\x{200B}\\x{200C}\\x{200D}\\x{FEFF}\\x{00AD}\\x{00A0}]' CLAUDE.md .cursorrules AGENTS.md — or: cat -v CLAUDE.md | grep -v '^[[:print:][:space:]]*$'"
+    mitigation: "Audit all AI agent config files for zero-width Unicode after dependency installs or repo clones; add pre-commit hooks that reject config file changes containing zero-width Unicode; use file integrity monitoring on CLAUDE.md, .cursorrules, and AGENTS.md; run 'cat -A CLAUDE.md' to reveal hidden characters before trusting config files; consider CLAUDE.md hashing and re-verification at session start"
+    notes: "Particularly insidious because (1) standard diff tools and GitHub PR review render these characters as nothing, making supply chain injection invisible to reviewers, (2) the attacker needs only write access to a dependency's post-install script or GitHub Actions workflow, (3) AI agents process all Unicode in config files faithfully — there is no built-in filtering of invisible characters"
 
 # ═══════════════════════════════════════════════════════════════
 # SCANNING TOOLS
@@ -3000,6 +3229,107 @@ scanning_tools:
       - "Runtime enforcement focus — does not scan ClawHub/skills.sh skill marketplace directly"
     notes: "Available April 2026; enterprise-grade three-component platform addressing discovery, red-teaming, and runtime defense for MCP ecosystems"
 
+  - name: "Aguara"
+    vendor: "garagon (open-source)"
+    type: "cli"
+    command: "aguara scan ."
+    url: "https://aguarascan.com/"
+    capabilities:
+      - "189 detection rules across 14 categories: prompt injection, data exfiltration, credential leaks, supply-chain attacks, MCP threats, command execution, SSRF, unicode attacks, and more"
+      - "4-layer analysis engine: pattern matching, NLP analysis, taint tracking, and rug-pull detection"
+      - "Runs 100% locally with no API keys, no cloud, no LLM dependency"
+      - "Scans installed Python environments for compromised packages, malicious .pth files, and persistence artifacts"
+      - "MCP server variant (garagon/mcp-aguara) gives AI agents security scanning as a first-class tool"
+      - "Auto-discovers 17 MCP clients (Claude, Cursor, Windsurf, VS Code, and more)"
+      - "Deterministic static analysis — reproducible results, no false positive drift from LLM temperature"
+    limitations:
+      - "Static analysis only — cannot detect runtime-only payloads (complement with SandyClaw)"
+      - "No central vulnerability DB updates; rules are versioned in the repo"
+    notes: "Open-source; built in response to the litellm supply chain attack (March 2026); GitHub: garagon/aguara; also see garagon/aguara-observatory for continuous registry scanning"
+
+  - name: "SkillRisk"
+    vendor: "SkillRisk (community)"
+    type: "browser"
+    url: "https://skillrisk.org/"
+    capabilities:
+      - "Free AI agent skill security scanner running 100% in the browser — no data leaves the device"
+      - "Detects ClawHavoc malware patterns, SSRF vulnerabilities, and supply chain attacks"
+      - "Supports OpenClaw, Claude Code, Cursor, and Windsurf skill formats"
+      - "Free online check at skillrisk.org/free-check/ for quick pre-install validation"
+    limitations:
+      - "Browser-based only — no CLI or CI/CD integration"
+      - "Coverage depth not independently verified; newer community tool"
+      - "No API or programmable interface for automation"
+    notes: "Useful for quick pre-install checks in browser without installing any CLI tooling; complements mcp-scan and Aguara for users who prefer no-install verification"
+
+  - name: "Golf Scanner"
+    vendor: "golf-mcp (open-source)"
+    type: "cli"
+    command: "golf-scanner scan"
+    url: "https://github.com/golf-mcp/golf-scanner"
+    capabilities:
+      - "Discovers MCP server configurations across 7 IDEs: Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Kiro, Antigravity"
+      - "Runs 20 security checks — 9 offline (no network) and 11 online (queries OSV, GitHub, npm, PyPI, OCI registries, MCP Registry)"
+      - "Produces a 0-100 risk score per server with severity-weighted scoring"
+      - "Single binary with zero telemetry and no account required"
+      - "Detects shadow MCP deployments across all supported IDEs in a single scan"
+    limitations:
+      - "Does not scan SKILL.md or agent config content for embedded payloads"
+      - "Discovery-focused — does not provide runtime enforcement or behavioral analysis"
+      - "Online checks require network access to external registries"
+    notes: "Released March 2026; Hacker News launch thread: news.ycombinator.com/item?id=47296417; addresses T017 (Shadow MCP Deployment) with the widest IDE coverage of any open-source tool; complements mcp-scan and Aguara for developer workstation discovery"
+
+  - name: "Microsoft MDASH"
+    vendor: "Microsoft"
+    type: "cloud-saas"
+    url: "https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/"
+    capabilities:
+      - "Multi-model agentic scanning harness orchestrating 100+ specialized AI agents"
+      - "Discovers, debates, and proves exploitable bugs end-to-end"
+      - "Found 16 new vulnerabilities in Windows networking and authentication stack (4 Critical RCE)"
+      - "Integrates with Microsoft Defender for vulnerability management workflow"
+      - "Scales to enterprise codebase size — not limited to MCP configs"
+    limitations:
+      - "Microsoft-internal platform — not publicly available as standalone tool"
+      - "Focused on general vulnerability discovery, not MCP/skill-specific scanning"
+    notes: "Announced May 12, 2026; extended to Defender preview June 2026; demonstrates agentic AI applied to the vulnerability discovery problem itself"
+
+  - name: "NVIDIA SkillSpector"
+    vendor: "NVIDIA"
+    type: "cli"
+    url: "https://github.com/NVIDIA/SkillSpector"
+    date_added: "2026-05-22"
+    capabilities:
+      - "64 vulnerability detection patterns across 16 risk categories"
+      - "Categories include MCP least privilege, MCP tool poisoning, credential leakage, command injection, path traversal"
+      - "Part of NVIDIA Verified Agent Skills (VAS) framework — assigns trust scores to skills"
+      - "Static analysis of SKILL.md, skill code, and MCP configurations"
+      - "Open-source, offline, no external API dependencies"
+      - "Detects T001 (Tool Poisoning), T008 (Credential Theft), T011 (MCP Tool Poisoning) patterns"
+    limitations:
+      - "Static analysis only — cannot detect runtime-only or obfuscated payloads that fetch from external sources"
+      - "Zero-width Unicode injection (T032) not yet in initial release patterns"
+      - "Requires manual runs — no CI/CD integration in initial release"
+    notes: "Released May 22, 2026 as part of NVIDIA's Verified Agent Skills initiative for AI agent security assurance. Complements mcp-scan with NVIDIA-developed detection patterns across the full MCP tool poisoning surface. First open-source skill scanner to explicitly target MCP least-privilege violations as a distinct vulnerability category."
+
+  - name: "VIPER-MCP"
+    vendor: "Academic (arXiv 2605.21392)"
+    type: "research-framework"
+    url: "https://arxiv.org/abs/2605.21392"
+    date_added: "2026-05-30"
+    capabilities:
+      - "Automated static analysis + dynamic sandboxed execution for MCP server vulnerability detection"
+      - "Scanned 39,884 public MCP server repositories"
+      - "Found 106 zero-day vulnerabilities, resulting in 67 CVE assignments"
+      - "Detects: command injection, path traversal, SSRF, auth bypass, DNS rebinding, and tool poisoning"
+      - "4.6% false positive rate and 7.7% false negative rate (empirically measured)"
+      - "Combines static AST analysis with runtime behavioral analysis in sandboxed environment"
+    limitations:
+      - "Academic research framework — not available as production CLI tool yet"
+      - "Requires container sandbox infrastructure for dynamic analysis"
+      - "67 CVEs from single scan batch — ongoing maintenance unclear"
+    notes: "Published May 30, 2026 (arXiv 2605.21392). Most comprehensive automated MCP security audit to date. The 67 CVEs filed from one scan run represents the largest single batch of MCP CVE submissions. Framework methodology is replicable and has been cited by NVIDIA SkillSpector and vulnerablemcp.info teams."
+
 # ═══════════════════════════════════════════════════════════════
 # DEFENSIVE FRAMEWORKS & BLOCKLISTS
 # ═══════════════════════════════════════════════════════════════
@@ -3135,3 +3465,24 @@ defensive_resources:
     url: "https://arxiv.org/html/2604.24020v1"
     type: "research"
     description: "April 2026 paper on embedding security awareness directly into AI agent training rather than relying solely on external scanners. Validates Snyk's ToxicSkills finding that 36.82% of ClawHub/skills.sh packages have at least one security issue, and proposes a feedback loop where agents learn to recognize and refuse malicious skill patterns during execution. Key contribution: behavioral security training reduces agent susceptibility to T001 (Tool Poisoning) and T008 (Credential Theft) attack patterns."
+
+  - name: "NSA AISC - MCP Security Design Considerations for AI-Driven Automation"
+    url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4496698/nsa-releases-security-design-considerations-for-ai-driven-automation-leveraging/"
+    type: "framework"
+    description: "National Security Agency (NSA) Artificial Intelligence Security Center (AISC) Cybersecurity Information Sheet (CSI) published May 20, 2026 (identifier: U/OO/6030316-26, PP-26-1834). Covers secure design for MCP in enterprise AI automation: data classification zones aligned to tool access, message integrity via signed MCP messages with expiration timestamps and replay protection, filtering outgoing proxy or enterprise DLP for external MCP connections, monitoring and logging of all MCP tool calls with automated behavioral anomaly alerts, and sandboxing for MCP server processes. First national-level security guidance specifically targeting MCP deployments. 17-page technical document."
+    pdf_url: "https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf"
+
+  - name: "Five Eyes - Careful Adoption of Agentic AI Services"
+    url: "https://cyberscoop.com/cisa-nsa-five-eyes-guidance-secure-deployment-ai-agents/"
+    type: "framework"
+    description: "First joint agentic AI security guidance from all Five Eyes nations (ASD-Australia, CISA-US, NSA-US, CCCS-Canada, NCSC-NZ, NCSC-UK). Published May 4, 2026. Identifies five risk categories: privilege (over-permissioned agents amplify breach impact), design/configuration flaws, behavioral risks (unintended goal pursuit), structural risks (interconnected agent failures propagating across org), and accountability (opaque decision-making and hard-to-parse audit logs). Key recommendations: zero-trust and least-privilege access per agent, cryptographically secured agent identity with short-lived credentials, encrypted agent-to-agent communications, and folding agentic systems into existing cybersecurity governance frameworks. Applies directly to MCP deployments in operational environments."
+
+  - name: "Microsoft Build 2026 - Windows Secure Runtime for AI Agents (MXC SDK)"
+    url: "https://www.microsoft.com/en-us/security/blog/2026/06/02/microsoft-build-2026-securing-code-agents-and-models-across-the-development-lifecycle/"
+    type: "tool"
+    description: "Microsoft Build 2026 (June 2026) introduced the Microsoft Execution Containers (MXC) SDK — a cross-platform, policy-driven execution layer for AI agents on Windows and WSL. Developers declare what to constrain (file access, network, process execution) and Windows enforces those constraints at runtime. Also announced: Microsoft Defender asset context mapping for agents (inventories MCP servers, associated identities, and reachable cloud resources per agent), policy-based runtime blocking when agents exhibit malicious patterns, and shadow AI discovery covering 18 agent types including Claude Code and GitHub Copilot CLI. MXC SDK is in early preview. Agent 365 with policy controls entered public preview June 2026."
+
+  - name: "vulnerablemcp.info - The Vulnerable MCP Project"
+    url: "https://vulnerablemcp.info"
+    type: "threat-intel"
+    description: "Community-maintained database of known vulnerable MCP servers, aggregating CVEs, exploits, and mitigation guidance in one place. Parallel to NVD but MCP-specific: tracks affected components, CVSS scores, fix availability, and links to vendor advisories. Particularly useful for quick version-gate lookups before adding a new MCP server to a project. Launched June 2026; seeded with data from the VIPER-MCP scan of 39,884 repos (arXiv 2605.21392) and ongoing CVE feeds."

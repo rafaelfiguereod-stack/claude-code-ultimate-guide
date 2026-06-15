@@ -3,8 +3,8 @@
 # Purpose: Track Claude Code product releases for documentation sync
 # Maintained: Manual updates when new releases are announced
 
-latest: "2.1.144"
-updated: "2026-05-19"
+latest: "2.1.176"
+updated: "2026-06-15"
 
 # ════════════════════════════════════════════════════════════════
 # RELEASES (newest first, condensed highlights only)
@@ -12,8 +12,205 @@ updated: "2026-05-19"
 releases:
 
   # ─────────────────────────────────────────────────────────────
-  # 2.1.x Series (January-May 2026)
+  # 2.1.x Series (January-June 2026)
   # ─────────────────────────────────────────────────────────────
+
+  - version: "2.1.176"
+    date: "2026-06-15"
+    highlights:
+      - "⭐ Session titles now generated in the language of your conversation; `language` setting pins a specific language"
+      - "`footerLinksRegexes` setting: regex-matched link badges in the footer row, configurable via user or managed settings"
+      - "Improved Bedrock credential caching: credentials from `awsCredentialExport` cached until `Expiration` instead of fixed 1 hour"
+      - "15+ bug fixes: `availableModels` alias enforcement, Fable 5 auto mode fallback, hook `if` path conditions, Linux sandbox symlink, tmux clipboard, Remote Control model switch, `/cd` git branch reporting, `claude agents` back button"
+
+  - version: "2.1.175"
+    date: "2026-06-15"
+    highlights:
+      - "⭐ `enforceAvailableModels` managed setting: when enabled, constrains the Default model to the allowlist and prevents user/project settings from widening a managed list"
+
+  - version: "2.1.174"
+    date: "2026-06-15"
+    highlights:
+      - "`wheelScrollAccelerationEnabled` setting to disable mouse-wheel scroll acceleration in fullscreen mode"
+      - "Fixed `/model` picker hiding the model family that Default resolves to (Opus row visible on Max/Team Premium/Enterprise, Sonnet on Pro/Team)"
+      - "[VSCode] Usage attribution in Account & usage dialog: cache misses, long context, subagents, per-skill/agent/plugin/MCP breakdowns over 24h or 7d"
+      - "8+ bug fixes: Fable 5 billing banner on enterprise, Bedrock GovCloud prefix, background session env inheritance, exit pause on macOS/Linux, skill hot-reload efficiency"
+
+  - version: "2.1.173"
+    date: "2026-06-11"
+    highlights:
+      - "Fixed Fable 5 model names with `[1m]` suffix not normalized (1M context included by default, suffix now stripped automatically)"
+      - "Fixed spurious 'sandbox dependencies missing' startup warning on Windows when sandbox enabled in settings"
+
+  - version: "2.1.172"
+    date: "2026-06-11"
+    highlights:
+      - "⭐ Sub-agents can now spawn their own sub-agents (up to 5 levels deep)"
+      - "Amazon Bedrock reads AWS region from `~/.aws` config files when `AWS_REGION` not set; `/status` shows region source"
+      - "Search bar added when browsing marketplace plugins in `/plugin`; `model` attribute added to `claude_code.lines_of_code.count` OTEL metric"
+      - "20+ bug fixes: 1M context stuck without usage credits, repeated image error, agents view spinner delay, background agent settings isolation, model picker `availableModels` issues, permission rule wildcards, workflow script validation, VS Code PowerShell rendering"
+
+  - version: "2.1.170"
+    date: "2026-06-09"
+    highlights:
+      - "⭐ Claude Fable 5 (Mythos-class model) now available: exceeds capabilities of any previously generally available Anthropic model"
+      - "Fixed transcript saving when sessions are launched from VS Code integrated terminal or shells that inherited Claude Code environment variables"
+
+  - version: "2.1.169"
+    date: "2026-06-09"
+    highlights:
+      - "⭐ `--safe-mode` flag (and `CLAUDE_CODE_SAFE_MODE` env var): starts Claude Code with all customizations disabled (CLAUDE.md, plugins, skills, hooks, MCP servers) for troubleshooting"
+      - "⭐ `/cd` command: change working directory mid-session without breaking the prompt cache"
+      - "`disableBundledSkills` setting and `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS` env var to hide built-in skills, workflows, and slash commands"
+      - "15+ bug fixes: enterprise MCP policy enforcement, macOS startup UI stall (~30-50ms), Windows Git Credential Manager popup, `claude agents --json` missing sessions, `TaskCreate` reliability improvements"
+
+  - version: "2.1.168"
+    date: "2026-06-06"
+    highlights:
+      - "Bug fixes and reliability improvements"
+
+  - version: "2.1.167"
+    date: "2026-06-06"
+    highlights:
+      - "Bug fixes and reliability improvements"
+
+  - version: "2.1.166"
+    date: "2026-06-06"
+    highlights:
+      - "⭐ `fallbackModel` setting: up to 3 fallback models tried in order when primary is overloaded or unavailable; `--fallback-model` works in interactive sessions too"
+      - "Glob patterns in deny rule tool-name position (`\"*\"` denies all tools); hardened `SendMessage`: relayed messages no longer carry user authority, auto mode blocks them"
+      - "`MAX_THINKING_TOKENS=0`, `--thinking disabled`, and per-model toggle now disable thinking on models that think by default via Claude API (3P providers unchanged)"
+      - "15+ bug fixes: JetBrains 2026.1+ flickering fix, Kitty protocol Shift+non-ASCII input fix, PowerShell hang fix, orphaned `--bg-pty-host` CPU spin fix on macOS"
+
+  - version: "2.1.165"
+    date: "2026-06-05"
+    highlights:
+      - "Bug fixes and reliability improvements"
+
+  - version: "2.1.163"
+    date: "2026-06-04"
+    highlights:
+      - "⭐ `requiredMinimumVersion`/`requiredMaximumVersion` managed settings: Claude Code refuses to start outside the allowed version range and directs to an approved version"
+      - "`/plugin list` command with `--enabled`/`--disabled` filters; Stop/SubagentStop hooks can return `additionalContext` to continue the turn without a hook error"
+      - "Skills: `\\$` escape for literal `$` in command bodies; stdio MCPs receive `CLAUDE_CODE_SESSION_ID` on `--resume`; `/btw` adds `c` to copy answer to clipboard"
+      - "10+ bug fixes: `claude -p` background hang fix, bazel/EDR bash regression (since 2.1.154), Windows EEXIST fix, managed settings apply on fresh config"
+
+  - version: "2.1.162"
+    date: "2026-06-03"
+    highlights:
+      - "`claude agents --json` now includes `waitingFor` showing what a waiting session is blocked on (e.g. permission prompt)"
+      - "Clicking a slash command fills it into the prompt instead of running immediately; press Enter to run"
+      - "Remote Control shows as a persistent footer pill; Windsurf renamed to Devin Desktop in `/ide`, `/terminal-setup`, `/scroll-speed`"
+      - "Quieter startup: notices group by severity, session info and announcements share a single line; 25+ bug fixes"
+
+  - version: "2.1.161"
+    date: "2026-06-02"
+    highlights:
+      - "`OTEL_RESOURCE_ATTRIBUTES` values included as labels on metric datapoints for custom dimensions (team, repo)"
+      - "`claude agents` rows show `done/total` for fanned-out work; `/mcp` collapses unused claude.ai connectors"
+      - "Parallel tool calls: failed Bash command no longer cancels other calls in the same batch"
+      - "20+ bug fixes: managed-settings policies fix for third-party providers, MCP secrets no longer printed to terminal, `isolation: worktree` in background sessions fixed, rendering performance improved"
+
+  - version: "2.1.160"
+    date: "2026-06-01"
+    highlights:
+      - "⭐ Renamed dynamic-workflow trigger keyword from `workflow` to `ultracode` (violet shimmer in prompt); asking in your own words still works"
+      - "Security: added prompt before writing to shell startup files (`.zshenv`, `.zlogin`, `.bash_login`) and `~/.config/git/`; `acceptEdits` mode prompts before build-tool config files"
+      - "Edit no longer requires separate Read after single-file `grep`/`egrep`/`fgrep`"
+      - "Removed `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE` (deprecated in 2.1.154, now no-op); JetBrains plugin suggestion removed from startup; 20+ bug fixes"
+    breaking:
+      - "`workflow` keyword no longer triggers dynamic workflows; use `ultracode` instead, or ask in your own words"
+
+  - version: "2.1.159"
+    date: "2026-05-31"
+    highlights:
+      - "Internal infrastructure improvements (no user-facing changes)"
+
+  - version: "2.1.158"
+    date: "2026-05-30"
+    highlights:
+      - "⭐ Auto mode now available on Bedrock, Vertex, and Foundry for Opus 4.7 and Opus 4.8; opt in with `CLAUDE_CODE_ENABLE_AUTO_MODE=1`"
+
+  - version: "2.1.157"
+    date: "2026-05-29"
+    highlights:
+      - "⭐ Plugins in `.claude/skills` directories auto-load without marketplace required; `claude plugin init <name>` scaffolds new plugins in `.claude/skills`"
+      - "Autocomplete for `/plugin` arguments; `agent` field in `settings.json` honored for dispatched sessions with `--agent <name>` override; `EnterWorktree` switches between Claude-managed worktrees mid-session; `tool_parameters` in telemetry with `OTEL_LOG_TOOL_DETAILS=1`"
+      - "20+ bug fixes: corrupted images no longer crash requests, sandbox network prompts fixed in desktop/IDE/SDK auto mode, worktree orphan fix, sleep/wake date bug, tmux clipboard fix, `--resume` improvements, WSL image paste fixes, right-click paste duplicate, `/terminal-setup` disables GPU accel in VS Code/Cursor/Windsurf, long conversation performance improved"
+
+  - version: "2.1.156"
+    date: "2026-05-28"
+    highlights:
+      - "Fixed Opus 4.8 thinking blocks being modified, which was causing API errors"
+
+  - version: "2.1.154"
+    date: "2026-05-28"
+    highlights:
+      - "⭐ Opus 4.8 is here: defaults to high effort, `/effort xhigh` for hardest tasks; fast mode at 2x rate / 2.5x speed"
+      - "⭐ Dynamic workflows: Claude orchestrates tens to hundreds of background agents in one session; `/workflows` to monitor runs"
+      - "Lean system prompt default for all models except Haiku/Sonnet/Opus 4.7+; `/simplify` reworked to cleanup-only review (reuse/simplification/efficiency); `! <command>` in claude agents runs background shell sessions; streaming tool execution always-on incl. Bedrock/Vertex/Foundry"
+      - "30+ bug fixes: auto-mode exfiltration detection improved, plugin `defaultEnabled: false` option, `←←` agents view on all platforms"
+    breaking:
+      - "`CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE` deprecated, removed 2026-06-01; use `/model claude-opus-4-6[1m]` then `/fast on`"
+      - "`/simplify` now runs cleanup-only review instead of full `/code-review --fix`"
+
+  - version: "2.1.153"
+    date: "2026-05-28"
+    highlights:
+      - "⭐ `/model` now saves as default for new sessions (IDE parity); `s` in picker = current session only — reverses 2.1.144 behavior"
+      - "`skipLfs` for plugin marketplace git sources; status line commands get `COLUMNS`/`LINES` env vars; `claude agents` autocomplete includes built-in skills + slash commands; PR column shows `PR #N` / `N PRs`"
+      - "25+ bug fixes: stateful MCP reconnect loop (regression 2.1.147), API gateway credential leak, subagent MCP ignoring enterprise policies, `Agent` tool worktree silently discarding outputs, Windows installer false success"
+    breaking:
+      - "`modelPicker:setAsDefault` keybinding renamed to `modelPicker:thisSessionOnly` in keybindings.json"
+
+  - version: "2.1.152"
+    date: "2026-05-27"
+    highlights:
+      - "⭐ `/code-review --fix` applies review findings to working tree after review; `/simplify` now invokes `/code-review --fix`"
+      - "⭐ Skills/commands can set `disallowed-tools` frontmatter to remove tools while the skill is active; `/reload-skills` re-scans skill directories"
+      - "⭐ New `MessageDisplay` hook event — hooks can transform or hide assistant message text"
+      - "Auto mode no longer requires opt-in; `--fallback-model` session-level fallback; `SessionStart` can set session title + `reloadSkills`; Vim `/` = reverse history search; 35+ bug fixes"
+
+  - version: "2.1.150"
+    date: "2026-05-23"
+    highlights:
+      - "Internal infrastructure improvements (no user-facing changes)"
+
+  - version: "2.1.149"
+    date: "2026-05-23"
+    highlights:
+      - "⭐ `/usage` per-category breakdown showing skills, subagents, plugins, and per-MCP-server cost"
+      - "Markdown GFM task list checkboxes (`- [ ]`/`- [x]`) now render natively instead of plain bullets"
+      - "Security: PowerShell permission bypass (`cd..`/`cd\\`/`cd~`) + sandbox worktree write allowlist corrected (was covering entire main repo root)"
+      - "Enterprise: `allowAllClaudeAiMcps` managed setting; 20+ bug fixes: `/diff` keyboard scrolling, transcript view freezing, slash-command argument hints, editing states"
+
+  - version: "2.1.148"
+    date: "2026-05-22"
+    highlights:
+      - "Hotfix: Bash tool returning exit code 127 on every command (regression introduced in 2.1.147)"
+
+  - version: "2.1.147"
+    date: "2026-05-22"
+    highlights:
+      - "⭐ Pinned background sessions (`Ctrl+T` in `claude agents`) — stay alive when idle, auto-restart to apply CC updates, shed under memory pressure only after non-pinned sessions"
+      - "`/code-review --comment` — post findings as inline GitHub PR comments"
+      - "Improved auto-updater: retries transient network failures, reports specific error categories and OS error codes, shows current version on failure"
+      - "Bug fixes: prompt history no consecutive duplicates, PowerShell hook `if` conditions like `PowerShell(git push*)` never matching, pasted text delivered as `[Pasted text #N]` placeholder, plugin component counts doubled, slash commands + tab/newline treated as unknown, 25+ additional fixes"
+
+  - version: "2.1.146"
+    date: "2026-05-21"
+    highlights:
+      - "⭐ `/simplify` renamed to `/code-review` with optional effort level (e.g. `/code-review high`)"
+      - "Auto mode no longer suppresses `AskUserQuestion` when the user or a skill explicitly relies on it"
+      - "Bug fixes: Windows PowerShell tool 'command line is invalid' regression (2.1.124), MCP paginated resources/prompts, `/background` refusing skill-only commands, backgrounded sessions re-prompting for already-granted permissions, 15+ additional fixes"
+
+  - version: "2.1.145"
+    date: "2026-05-20"
+    highlights:
+      - "⭐ `claude agents --json` — list live sessions as JSON for scripting (tmux-resurrect, status bars, session pickers)"
+      - "⭐ `/plugin` Discover/Browse previews a plugin's commands, agents, skills, hooks, MCP/LSP servers before installation; terminal tab title shows awaiting-input count"
+      - "Security fix: permission-prompt bypass for bare variable assignments to non-allowlisted env vars in Bash — now requires explicit approval"
+      - "Bug fixes: MCP paginated resources/templates/prompts (was dropping past page 1), Read tool truncates instead of hard error, `/review` GraphQL fix, task list ordering, agent team non-ASCII names"
 
   - version: "2.1.144"
     date: "2026-05-19"
@@ -1196,6 +1393,7 @@ breaking_summary:
     - "Minimum zod peer dependency: ^4.0.0 (v2.1.0)"
   shortcuts:
     - "Removed # shortcut for quick memory (v2.0.70)"
+    - "`modelPicker:setAsDefault` keybinding renamed to `modelPicker:thisSessionOnly` (v2.1.153)"
   security:
     - "Command injection fix in bash processing (v2.1.2)"
     - "Wildcard permission rules compound commands fix (v2.1.7)"
@@ -1209,6 +1407,7 @@ breaking_summary:
   behavior:
     - "ultrathink/think keywords now cosmetic only — thinking default with Opus 4.5 (v2.0.67)"
     - "ultrathink keyword re-introduced — now enables high effort for next turn (v2.1.68)"
+    - "Dynamic workflow trigger keyword renamed `workflow` → `ultracode` (v2.1.160)"
   syntax:
     - "Indexed argument syntax changed: $ARGUMENTS.0 → $ARGUMENTS[0] (v2.1.19)"
 

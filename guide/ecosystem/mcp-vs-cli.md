@@ -6,7 +6,7 @@ tags: [mcp, cli, tokens, architecture, decision]
 
 # MCP vs CLI — Decision Guide
 
-**Last updated**: March 2026
+**Last updated**: May 2026
 
 > Interactive version with guidance table and practitioner quotes: [cc.bruniaux.com/ecosystem/mcp-vs-cli/](https://cc.bruniaux.com/ecosystem/mcp-vs-cli/)
 
@@ -72,6 +72,30 @@ This page compares two integration patterns for giving Claude Code access to ext
 
 ---
 
+## The API wrapper pattern
+
+Most production MCP servers for SaaS tools sit on top of existing REST or GraphQL APIs. The server translates tool calls into HTTP requests against those APIs, processes responses, and returns structured output to the agent. It does not add backend capabilities that the underlying API lacks.
+
+Official documentation from four major providers confirms this directly:
+
+- **Notion**: "converted MCP tool calls into HTTP API calls to Notion's public API" (Notion engineering blog)
+- **Sentry**: "middleware to the upstream Sentry API, optimized for coding assistants like Cursor and Claude Code" (sentry-mcp README)
+- **Slack**: "a wrapper around an external API, like Slack" (Slack developer docs)
+- **GitHub**: "integrates with GitHub, allowing LLMs to interact with repositories via the GitHub API" (github-mcp-server README)
+
+The practical consequence: a CLI script calling the same REST or GraphQL API has the same capabilities. MCP and CLI reach the same backend, with the same credentials, triggering the same operations. The difference is the interface layer, not what the backend can do.
+
+What MCP adds that a CLI cannot replicate:
+
+- **OAuth token management**: server-held auth with browser redirect flows (Slack, Google Drive, Figma, hosted Notion). A CLI can hold an API key in an env var, but not a refresh token or a PKCE exchange, which require server-side state.
+- **LLM-tuned schemas**: curated tool selection, not the full API surface, with parameter types and descriptions calibrated for agent reasoning.
+- **Centralized hosting**: one deployment serves many clients; CLIs require per-machine installation and per-user credential configuration.
+- **Usage attribution**: remote MCP servers associate each tool call with a user and session, feeding observability dashboards. Local CLI calls on developer machines are invisible.
+
+This sharpens the decision criterion. If a service authenticates via API key or environment token, a CLI calling the same API is functionally equivalent to an MCP server. The question becomes whether you need OAuth, centralized observability, or cross-client standardization. If none of those apply, the CLI avoids the schema overhead and reaches the same backend.
+
+---
+
 ## The four decision dimensions
 
 Before asking "MCP or CLI?", answer these four questions. They rank from most to least constraining.
@@ -121,6 +145,37 @@ Quick reference — not rules, but directional defaults.
 | Browser automation (frontier model, Claude Code) | **CLI + skill** | playwright-cli + skill reported faster and more efficient in practice |
 | GitLab / GitHub access | **CLI** (glab, gh) | Official CLIs are richer than most MCP wrappers |
 | Documentation lookup (Context7) | **MCP** | No CLI equivalent; structured doc retrieval has no shell analog |
+
+---
+
+## Per-server recommendation
+
+The table below applies the four decision dimensions to the 18 most commonly discussed MCP servers. "Verdict" is the default for a developer using a frontier model on a local machine. Your context (non-technical users, enterprise observability, or a smaller model) may shift any row toward MCP.
+
+| MCP Server | Verdict | CLI Alternative | Reason |
+|------------|---------|-----------------|--------|
+| GitHub MCP | **Use CLI** | `gh` | `gh` covers the full API surface; model knows it from training; official GitHub MCP was archived |
+| GitLab MCP | **Use CLI** | `glab` | Official CLI is richer than the MCP wrapper; practitioner consensus confirms |
+| Git MCP (Anthropic) | **Use CLI** | `git` | Git is the CLI the model knows best; MCP schema adds cost without structural benefit on frontier models |
+| Filesystem MCP | **Use CLI** | `cat`, `ls`, `find` | Shell commands are universal; no benefit from schema overhead |
+| Docker MCP | **Use CLI** | `docker` | Docker CLI is universally known; no widely adopted MCP adds comparable value |
+| AWS MCP | **Use CLI** | `aws-cli` | aws-cli v2 covers the full surface; model drives it natively from training knowledge |
+| Terraform MCP | **Use CLI** | `terraform` | Deterministic plan/apply workflow; CLI output is structured and auditable |
+| Semgrep MCP | **Use CLI** | `semgrep` | Mature CLI, well-documented; MCP adds value mainly in CI/CD observability contexts |
+| Playwright MCP | **Depends** | `playwright-cli` + skill | Frontier model: CLI + skill is faster. Smaller model: MCP structures browser interaction reliably |
+| Kubernetes MCP | **Depends** | `kubectl` | Auth complexity and multi-cluster setups favor MCP; simple operations favor kubectl |
+| Vercel MCP | **Depends** | `vercel` CLI | CLI for deploy, env, and domains; MCP for dashboard integration and team workflow comments |
+| Sentry MCP | **Use MCP** | `sentry-cli` (CI/CD scoped) | `sentry-cli` handles releases, source map uploads, and CI/CD ops, but has no equivalent for interactive issue querying. MCP provides structured error triage for coding agents. |
+| Slack MCP | **Use MCP** | none | OAuth required; no practical CLI for workspace access from an agent |
+| Notion MCP | **Use MCP** | none | OAuth required; API-key access is limited to integrations, not user-scoped workspace access |
+| Google Drive MCP | **Use MCP** | none | OAuth 2.1 with refresh token rotation; cannot be replicated by a skill or CLI |
+| Figma MCP | **Use MCP** | none | OAuth required; design file access has no CLI equivalent |
+| Linear MCP | **Use MCP** | none | MCP handles GraphQL complexity; structured project management without raw API calls |
+| Context7 MCP | **Use MCP** | none | No CLI equivalent for curated, version-specific doc retrieval |
+
+The pattern: if the service has a mature CLI the model knows from training, use the CLI. If the service requires OAuth or has no CLI, use MCP. "Depends" means the decision hinges on model capability or specific workflow needs.
+
+> Take the interactive quiz (6 questions, under 1 minute): [cc.bruniaux.com/mcp-or-cli/](https://cc.bruniaux.com/mcp-or-cli/)
 
 ---
 
@@ -178,9 +233,43 @@ The old worst-case claim of "500-2,000 tokens per server" described eager loadin
 |------|-------------|--------|
 | **RTK** (Rust Token Killer) | Filters CLI output before it reaches Claude's context — reduces response verbosity, not schema overhead | Production-ready, actively maintained |
 | **MCPorter** (steipete) | TypeScript runtime for calling MCP servers from scripts, generating CLI wrappers, and emitting typed TS clients. Useful for testing MCP servers and writing hooks that need MCP access. | 3K stars, MIT, 2+ weeks, ready to use |
-| **mcp2cli** (knowsuchagency) | Converts MCP/OpenAPI/GraphQL to runtime CLI, eliminating schema injection. Claims 96-99% token savings. | 1.2K stars, 8 days old — watch list, not production-ready yet |
+| **mcp2cli** (knowsuchagency) | Converts MCP/OpenAPI/GraphQL to runtime CLI, eliminating schema injection. Benchmarked at 32× token reduction on the 43-tool GitHub MCP server (44K → 1.4K tokens). | ~1.9K stars, Show HN Best of March 2026 — production-viable for remote MCP servers with 10+ tools. See [full breakdown](./third-party-tools.md#mcp2cli). |
 
-Note on mcp2cli: the core claim (eliminate schema injection by converting MCP to CLI) is architecturally valid. But Claude Code manages MCP connections internally, so the token savings don't apply directly to the standard Claude Code workflow. The Claude Code skill integration (`npx skills add knowsuchagency/mcp2cli --skill mcp2cli`) is the practical entry point.
+Note on mcp2cli: the token savings are real for direct API use, remote MCP servers, and CI/CD pipelines — benchmarked independently by Firecrawl, Scalekit, and CircleCI. For standard Claude Code sessions where lazy loading (v2.1.7+) already defers most schemas, the gain is smaller. mcp2cli applies most clearly when you drive MCP tools from scripts or agents that don't have deferred loading built in.
+
+---
+
+## MCP vs Skills
+
+Skills (`.claude/skills/*.md`) are a third integration paradigm — distinct from both MCP servers and CLI tools. Conflating them with CLIs is the most common framing error in this space.
+
+**What each layer does:**
+
+- **Skills** encode *how the agent should behave* — step-by-step workflows, decision trees, and SOPs written in markdown. They are loaded on demand into the agent's context and guide its reasoning without injecting external tool schemas.
+- **MCP servers** provide *structured access to external systems* — APIs, databases, file systems — with typed tool interfaces the agent calls directly.
+- **CLI tools** provide *command-line access to external systems* — the agent constructs shell commands and parses text output.
+
+Skills and MCP address different layers, not the same problem. A skill can describe when and how to invoke an MCP tool (check this field, then call that tool) while the MCP server handles the actual connection. Asking "should I write a skill or an MCP server?" usually means the layers are being conflated.
+
+### The OAuth boundary
+
+This is MCP's clearest structural advantage over skills, and it's not a matter of convenience.
+
+A skill can instruct an agent to "authenticate with Google Drive before proceeding." What it cannot do is hold a refresh token, complete a browser redirect, or manage a PKCE exchange. Those operations require server-side state, which a markdown file does not have.
+
+Enterprise SaaS APIs — Google Workspace, Salesforce, Slack, GitHub — require OAuth 2.1 with refresh token rotation. When that is the authentication mechanism, MCP is not just more convenient: it is the only option that works without asking the user to paste credentials manually at the start of every session.
+
+Practical test: if the service authenticates via an API key in a header, a skill or CLI can handle it. If it requires a browser redirect or server-held refresh token, that belongs in MCP.
+
+### Community consensus (2026)
+
+The debate has largely settled on a three-layer model rather than a binary choice:
+
+- **Skills** handle *what to do and when* — workflow orchestration, decision guidance, reproducible agent behavior
+- **MCP** handles *connectivity and auth* — external systems that require structured interfaces, OAuth, or enterprise observability
+- **CLI** handles *deterministic local operations* — git, file ops, test runners, anything the model can drive directly from training knowledge
+
+The convergence is now part of the spec: SEP-2640 ("Skills Over MCP") proposes distributing skills as MCP resources, so users install workflows the same way they install tool servers. The two paradigms are being unified rather than forced to compete.
 
 ---
 
